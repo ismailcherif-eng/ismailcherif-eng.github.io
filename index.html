@@ -10,7 +10,14 @@
 <meta property="og:description" content="Mechanical design, mold &amp; tooling, CAD/CAM and CNC engineering.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101214'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h18' stroke='%2338bdf8' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/css/viewer3d.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 
 <style>
 /* ---------- Design tokens ---------- */
@@ -528,9 +535,57 @@ a.channel:hover{background:var(--surface-2)}
     </div>
     <div id="projects-list" class="project-list"></div>
     </div>
-    <p id="projects-empty" class="is-hidden">Selected engineering projects demonstrating expertise in mechanical design, tooling development, CAD/CAM engineering, and precision manufacturing.</p>
-<div id="bidon-viewer"></div>  
-</div>
+</section>
+  <!-- ============ 3D MODEL ============ -->
+<section class="section--alt" id="model" aria-labelledby="model-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Interactive 3D Model</p>
+      <h2 id="model-title">Examine the part directly in the browser.</h2>
+      <p>Rotate, zoom and pan the 3D model. The viewer runs entirely in your browser.</p>
+    </div>
+
+    <div class="viewer reveal" id="viewer" data-model="assets/models/bidon_v1.glb">
+      <div class="viewer-stage"></div>
+
+      <div class="viewer-overlay" id="viewer-overlay" data-state="loading" role="status" aria-live="polite">
+        <div class="ov ov-loading">
+          <p>Loading 3D model…</p>
+          <div class="v-progress" aria-hidden="true"><i id="viewer-progress"></i></div>
+          <p class="ov-small" id="viewer-percent"></p>
+        </div>
+        <div class="ov ov-empty">
+          <h3>3D model coming soon</h3>
+          <p>The model file has not been added yet.</p>
+        </div>
+        <div class="ov ov-error">
+          <h3>The 3D model could not be loaded</h3>
+          <p id="viewer-error-text">Please check your connection and try again.</p>
+          <button class="btn btn--small" type="button" id="viewer-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="viewer-toolbar" role="toolbar" aria-label="3D viewer controls">
+        <button class="tb" type="button" id="tb-rotate" aria-pressed="true" title="Rotate (drag)" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span class="lbl">Rotate</span></button>
+        <button class="tb" type="button" id="tb-pan" aria-pressed="false" title="Pan (drag to move)" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span class="lbl">Pan</span></button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button class="tb" type="button" id="tb-zoom-in" title="Zoom in" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg><span class="lbl">Zoom +</span></button>
+        <button class="tb" type="button" id="tb-zoom-out" title="Zoom out" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8 11h6"/></svg><span class="lbl">Zoom −</span></button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button class="tb" type="button" id="tb-auto" aria-pressed="false" title="Auto rotate" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="lbl">Auto</span></button>
+        <button class="tb" type="button" id="tb-reset" title="Reset view" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span class="lbl">Reset</span></button>
+        <button class="tb" type="button" id="tb-fs" aria-pressed="false" title="Full screen" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span class="lbl">Full</span></button>
+      </div>
+    </div>
+    <p class="v-hint" id="viewer-hint">Drag to rotate · Scroll or pinch to zoom · Use Pan to move the model · Keys: arrows, + / −, R</p>
+  </div>
 </section>
 
 <!-- ============ CAD / CAM / CNC ============ -->
@@ -682,15 +737,9 @@ a.channel:hover{background:var(--surface-2)}
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
-<script src="/assets/js/projects.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
-<script type="module">
-  import { initModelViewer } from "./assets/js/viewer3d.js";
-
-  initModelViewer({
-    containerId: "bidon-viewer",
-    modelUrl: "./assets/models/bidon_v1.glb",
-  });
+<script src="assets/js/projects.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+  
 </script>  
 </body>
 </html>
