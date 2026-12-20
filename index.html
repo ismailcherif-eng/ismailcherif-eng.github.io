@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ismail Cherif — Mechanical Design &amp; Manufacturing Engineer</title>
+<meta name="description" content="Professional engineering portfolio of Ismail Cherif: mechanical design, mold and tooling engineering, CAD/CAM, CNC machining and industrial development.">
+<meta name="theme-color" content="#101214">
+<meta property="og:title" content="Ismail Cherif — Mechanical Design &amp; Manufacturing Specialist">
+<meta property="og:description" content="Mechanical design, mold &amp; tooling, CAD/CAM and CNC engineering.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101214'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h18' stroke='%2338bdf8' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+
+<!--
+  =====================================================================
+  EDITING GUIDE
+  - Search for "PLACEHOLDER" to find every item that needs real content.
+  - Colors, spacing and type live in the :root variables below.
+  - No external dependencies: system fonts, inline SVG, vanilla JS.
+  =====================================================================
+-->
+
+<style>
+/* ---------- Design tokens ---------- */
+:root{
+  --bg:#0e1013;
+  --bg-2:#13161a;
+  --surface:#181c21;
+  --surface-2:#1e2329;
+  --line:#2a3037;
+  --line-soft:#21262c;
+  --text:#eef1f4;
+  --text-2:#b4bcc6;
+  --text-3:#7d8794;
+  --accent:#38bdf8;
+  --accent-dim:rgba(56,189,248,.14);
+  --accent-line:rgba(56,189,248,.45);
+  --warn:#e3b341;
+
+  --font-sans:"Segoe UI","Helvetica Neue",Arial,system-ui,-apple-system,Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",Menlo,monospace;
+
+  --fs-xs:.75rem;
+  --fs-sm:.875rem;
+  --fs-base:1rem;
+  --fs-md:1.125rem;
+  --fs-lg:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --fs-xl:clamp(1.75rem,1.3rem + 1.8vw,2.5rem);
+  --fs-hero:clamp(2.6rem,1.4rem + 6vw,6rem);
+
+  --space-1:.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:2.5rem;
+  --space-5:4rem;
+  --space-6:clamp(4rem,3rem + 5vw,8rem);
+
+  --radius:3px;
+  --maxw:1180px;
+  --header-h:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- Reset / base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text-2);
+  font-family:var(--font-sans);font-size:var(--fs-base);line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{color:var(--text);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 var(--space-2)}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:#06141c}
+
+.skip-link{
+  position:absolute;left:var(--space-2);top:-60px;z-index:200;
+  background:var(--accent);color:#06141c;padding:.6rem 1rem;font-weight:600;text-decoration:none;border-radius:var(--radius);
+  transition:top .2s var(--ease);
+}
+.skip-link:focus{top:var(--space-1)}
+
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+section{position:relative;padding-block:var(--space-6)}
+.section--alt{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+
+/* technical grid utility */
+.grid-bg{
+  background-image:
+    linear-gradient(var(--line-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* ---------- Section heading ---------- */
+.eyebrow{
+  font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:.75rem;margin-bottom:var(--space-2);
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.section-head{max-width:46rem;margin-bottom:var(--space-4)}
+.section-head h2{font-size:var(--fs-xl);margin-bottom:var(--space-2)}
+.section-head p{color:var(--text-2);font-size:var(--fs-md)}
+
+/* ---------- Header / nav ---------- */
+.site-header{
+  position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;
+  background:rgba(14,16,19,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);background:rgba(14,16,19,.94)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--text)}
+.brand-mark{width:34px;height:34px;border:1px solid var(--accent-line);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);letter-spacing:.04em}
+.brand-name{font-weight:600;letter-spacing:.14em;font-size:var(--fs-sm)}
+.nav-list{display:flex;align-items:center;gap:clamp(.9rem,1.8vw,1.8rem)}
+.nav-list a{
+  text-decoration:none;font-size:var(--fs-sm);color:var(--text-2);padding:.4rem 0;position:relative;
+  transition:color .2s var(--ease);
+}
+.nav-list a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-list a:hover,.nav-list a.is-active{color:var(--text)}
+.nav-list a:hover::after,.nav-list a.is-active::after{transform:scaleX(1)}
+.nav-cta{
+  border:1px solid var(--accent-line)!important;padding:.45rem .9rem!important;color:var(--accent)!important;border-radius:var(--radius);
+  transition:background .2s var(--ease)!important;
+}
+.nav-cta::after{display:none}
+.nav-cta:hover{background:var(--accent-dim)}
+.nav-toggle{
+  display:none;width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--text);cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .25s var(--ease),background .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex}
+  .nav-list{
+    position:fixed;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(14,16,19,.98);border-bottom:1px solid var(--line);padding:var(--space-1) clamp(1.25rem,4vw,2.5rem) var(--space-3);
+    max-height:calc(100vh - var(--header-h));overflow-y:auto;
+    transform:translateY(-8px);opacity:0;visibility:hidden;transition:transform .25s var(--ease),opacity .25s var(--ease),visibility .25s;
+  }
+  .nav-list.is-open{transform:none;opacity:1;visibility:visible}
+  .nav-list a{padding:.95rem 0;border-bottom:1px solid var(--line-soft);font-size:var(--fs-base)}
+  .nav-list a::after{display:none}
+  .nav-cta{margin-top:var(--space-2);text-align:center;border-bottom:1px solid var(--accent-line)!important}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;border:1px solid var(--line);border-radius:var(--radius);
+  font-size:var(--fs-sm);font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--text);background:transparent;cursor:pointer;
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+}
+.btn:hover{border-color:var(--text-3);transform:translateY(-1px)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#06141c}
+.btn--primary:hover{background:#6fd0fb;border-color:#6fd0fb}
+.btn svg{width:16px;height:16px}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding-top:calc(var(--header-h) + var(--space-4));padding-bottom:var(--space-5);overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg .grid-bg{position:absolute;inset:0;opacity:.55;mask-image:radial-gradient(ellipse 80% 70% at 70% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 45%,#000 20%,transparent 75%)}
+.hero-art{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(760px,70vw);opacity:.9}
+.hero-inner{position:relative;z-index:2;display:grid;gap:var(--space-4)}
+.hero-tag{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.6rem}
+.hero-tag i{width:7px;height:7px;background:var(--accent);display:inline-block}
+.hero h1{font-size:var(--fs-hero);font-weight:700;letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:transparent;-webkit-text-stroke:1px var(--text-2)}
+.hero-role{font-size:var(--fs-lg);color:var(--text);font-weight:500;max-width:30rem;margin-top:var(--space-3)}
+.hero-lead{max-width:34rem;font-size:var(--fs-md);color:var(--text-2);margin-top:var(--space-2)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;max-width:720px;
+  border-top:1px solid var(--line);margin-top:var(--space-2);
+}
+.hero-meta div{padding:var(--space-2) var(--space-2) 0 0}
+.hero-meta dt{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:.25rem}
+.hero-meta dd{margin:0;color:var(--text);font-size:var(--fs-sm)}
+@media (max-width:700px){.hero-art{opacity:.35;right:-30%;width:120vw}}
+
+/* ---------- Profile ---------- */
+.profile-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr}
+@media (min-width:900px){.profile-grid{grid-template-columns:1.2fr .8fr;gap:var(--space-5)}}
+.profile-text p{font-size:var(--fs-md)}
+.profile-text p:first-child{color:var(--text);font-size:var(--fs-lg);line-height:1.5}
+.spec-sheet{border:1px solid var(--line);background:var(--surface);align-self:start}
+.spec-sheet h3{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);font-weight:500}
+.spec-sheet li{display:flex;justify-content:space-between;gap:var(--space-2);padding:.85rem var(--space-3);border-bottom:1px solid var(--line-soft);font-size:var(--fs-sm)}
+.spec-sheet li:last-child{border-bottom:0}
+.spec-sheet li span:first-child{color:var(--text-3)}
+.spec-sheet li span:last-child{color:var(--text);text-align:right}
+.placeholder-tag{color:var(--warn)!important;font-family:var(--font-mono);font-size:var(--fs-xs)}
+
+/* ---------- Expertise ---------- */
+.expertise-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:1fr}
+@media (min-width:700px){.expertise-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1050px){.expertise-grid{grid-template-columns:repeat(3,1fr)}}
+.exp-card{background:var(--bg-2);padding:var(--space-4) var(--space-3);position:relative;transition:background .25s var(--ease)}
+.exp-card:hover{background:var(--surface)}
+.exp-card::before{content:"";position:absolute;left:0;top:0;width:0;height:2px;background:var(--accent);transition:width .35s var(--ease)}
+.exp-card:hover::before{width:100%}
+.exp-num{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.12em;margin-bottom:var(--space-2);display:block}
+.exp-card h3{font-size:var(--fs-md);margin-bottom:var(--space-1)}
+.exp-card p{font-size:var(--fs-sm);color:var(--text-2);margin-bottom:var(--space-2)}
+.exp-card li{font-size:var(--fs-sm);color:var(--text-2);padding:.4rem 0 .4rem 1.1rem;position:relative;border-top:1px solid var(--line-soft)}
+.exp-card li::before{content:"";position:absolute;left:0;top:1.05em;width:6px;height:1px;background:var(--accent)}
+
+/* ---------- Projects ---------- */
+.notice{
+  border:1px dashed var(--warn);background:rgba(227,179,65,.06);color:var(--text-2);
+  padding:var(--space-2) var(--space-3);font-size:var(--fs-sm);margin-bottom:var(--space-4);border-radius:var(--radius);
+}
+.notice strong{color:var(--warn)}
+.project-list{display:grid;gap:var(--space-3)}
+.project{border:1px solid var(--line);background:var(--surface)}
+.project-head{display:grid;gap:var(--space-3);padding:var(--space-3);grid-template-columns:1fr}
+@media (min-width:860px){.project-head{grid-template-columns:260px 1fr;padding:var(--space-3)}}
+.project-visual{
+  aspect-ratio:4/3;border:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden;
+  background-color:var(--bg);
+}
+.project-visual .grid-bg{position:absolute;inset:0;opacity:.7;background-size:24px 24px}
+.project-visual svg{position:relative;width:55%;color:var(--text-3)}
+.project-visual small{position:absolute;left:.6rem;bottom:.5rem;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;color:var(--warn);text-transform:uppercase}
+.project-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--space-1)}
+.chip{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:.2rem .55rem;color:var(--text-3)}
+.chip--accent{border-color:var(--accent-line);color:var(--accent)}
+.project h3{font-size:var(--fs-lg);margin-bottom:var(--space-1)}
+.project-summary{font-size:var(--fs-sm)}
+.project details{border-top:1px solid var(--line)}
+.project summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  min-height:48px;
+}
+.project summary::-webkit-details-marker{display:none}
+.project summary::after{content:"+";font-size:1.25rem;line-height:1;transition:transform .25s var(--ease)}
+.project details[open] summary::after{transform:rotate(45deg)}
+.case{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media (min-width:760px){.case{grid-template-columns:repeat(2,1fr)}}
+.case-item{background:var(--surface);padding:var(--space-3)}
+.case-item h4{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:var(--space-1);display:flex;gap:.6rem;align-items:baseline}
+.case-item h4 b{color:var(--accent);font-weight:500}
+.case-item p{font-size:var(--fs-sm);color:var(--text-3);margin:0;font-style:italic}
+@media (min-width:760px){.case-item--wide{grid-column:1/-1}}
+
+/* ---------- CAD/CAM/CNC ---------- */
+.stack-grid{display:grid;gap:var(--space-3);grid-template-columns:1fr}
+@media (min-width:760px){.stack-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.stack-grid{grid-template-columns:repeat(3,1fr)}}
+.stack-card{border:1px solid var(--line);background:var(--bg-2);padding:var(--space-3)}
+.stack-card header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);margin-bottom:var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--line)}
+.stack-card h3{font-size:var(--fs-md)}
+.stack-card .tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.stack-card p{font-size:var(--fs-sm);margin-bottom:var(--space-2)}
+.stack-card ul li{font-size:var(--fs-sm);padding:.35rem 0;color:var(--text-2);display:flex;gap:.6rem}
+.stack-card ul li::before{content:"›";color:var(--accent);font-family:var(--font-mono)}
+.workflow{margin-top:var(--space-5)}
+.workflow h3{font-size:var(--fs-lg);margin-bottom:var(--space-3)}
+.flow{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+@media (min-width:860px){.flow{grid-template-columns:repeat(5,1fr)}}
+.flow li{padding:var(--space-3);border-bottom:1px solid var(--line);background:var(--surface);position:relative}
+.flow li:last-child{border-bottom:0}
+@media (min-width:860px){.flow li{border-bottom:0;border-right:1px solid var(--line)}.flow li:last-child{border-right:0}}
+.flow span{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.12em;display:block;margin-bottom:.4rem}
+.flow strong{display:block;color:var(--text);font-size:var(--fs-sm);margin-bottom:.3rem}
+.flow em{font-style:normal;font-size:var(--fs-xs);color:var(--text-3);line-height:1.5;display:block}
+
+/* ---------- Certifications ---------- */
+.cert-grid{display:grid;gap:var(--space-3);grid-template-columns:1fr}
+@media (min-width:800px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+.cert{border:1px solid var(--line);background:var(--surface);padding:var(--space-3);display:grid;gap:var(--space-2)}
+.cert-top{display:flex;gap:var(--space-2);align-items:flex-start}
+.cert-badge{flex:none;width:64px;height:64px;border:1px solid var(--accent-line);display:grid;place-items:center;font-family:var(--font-mono);font-size:.7rem;color:var(--accent);text-align:center;line-height:1.2;letter-spacing:.04em}
+.cert h3{font-size:var(--fs-md);margin-bottom:.2rem}
+.cert .abbr{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--accent)}
+.cert p{font-size:var(--fs-sm);margin:0}
+.cert dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem var(--space-2);margin:0;padding-top:var(--space-2);border-top:1px solid var(--line-soft);font-size:var(--fs-sm)}
+.cert dt{color:var(--text-3)}
+.cert dd{margin:0;color:var(--text)}
+.cert-actions{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.btn--small{padding:.55rem .9rem;font-size:var(--fs-xs)}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr}
+@media (min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
+.contact-lead{font-size:var(--fs-lg);color:var(--text);line-height:1.45}
+.channels{border:1px solid var(--line);background:var(--surface)}
+.channel{display:grid;grid-template-columns:110px 1fr;gap:var(--space-2);align-items:center;padding:1.1rem var(--space-3);border-bottom:1px solid var(--line-soft);text-decoration:none;transition:background .2s var(--ease)}
+.channel:last-child{border-bottom:0}
+a.channel:hover{background:var(--surface-2)}
+.channel .ch-label{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.channel .ch-value{color:var(--text);font-size:var(--fs-sm);overflow-wrap:anywhere}
+.channel .ch-value.is-placeholder{color:var(--warn);font-family:var(--font-mono);font-size:var(--fs-xs)}
+@media (max-width:480px){.channel{grid-template-columns:1fr;gap:.25rem}}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:var(--space-4) 0;font-size:var(--fs-sm);color:var(--text-3)}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2)}
+.footer-inner a{color:var(--text-2);text-decoration:none}
+.footer-inner a:hover{color:var(--accent)}
+
+/* ---------- Reveal on scroll ---------- */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .reveal.is-visible{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{.site-header,.hero-bg,.nav-toggle{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="#hero" aria-label="Ismail Cherif — home">
+      <span class="brand-mark" aria-hidden="true">IC</span>
+      <span class="brand-name">ISMAIL CHERIF</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav-list" id="primary-nav">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#cadcam">CAD / CAM / CNC</a></li>
+        <li><a href="#certifications">Credentials</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-bg"></div>
+    <!-- Decorative technical drawing: gear, centerlines, dimension marks -->
+    <svg class="hero-art" viewBox="0 0 600 600" fill="none" stroke="#38bdf8" stroke-width="1" role="presentation">
+      <g opacity=".55">
+        <circle cx="300" cy="300" r="250" stroke-dasharray="2 6"/>
+        <circle cx="300" cy="300" r="190"/>
+        <circle cx="300" cy="300" r="150" stroke-dasharray="10 4 2 4"/>
+        <circle cx="300" cy="300" r="64"/>
+        <circle cx="300" cy="300" r="36"/>
+        <path d="M20 300H580M300 20V580" stroke-dasharray="14 4 2 4"/>
+        <path d="M102 102 498 498M498 102 102 498" stroke-dasharray="2 8" opacity=".6"/>
+      </g>
+      <g stroke="#b4bcc6" opacity=".5">
+        <g id="teeth"></g>
+      </g>
+      <g stroke="#7d8794" opacity=".7">
+        <path d="M60 560H540"/><path d="M60 550V570M540 550V570"/>
+        <path d="M60 560l8-4v8zM540 560l-8-4v8z" fill="#7d8794"/>
+        <path d="M570 60V540"/><path d="M560 60H580M560 540H580"/>
+      </g>
+      <g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#7d8794" stroke="none">
+        <text x="260" y="552">REF. DIMENSION</text>
+        <text x="578" y="300" transform="rotate(90 578 300)" text-anchor="middle">DATUM A</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="reveal">
+      <p class="hero-tag"><i></i> Mechanical Design &amp; Manufacturing</p>
+      <h1 id="hero-title"><span>Ismail</span><span>Cherif</span></h1>
+      <p class="hero-role">Expert Mechanical Design &amp; Manufacturing Specialist</p>
+      <p class="hero-lead">Mechanical design, mold and tooling engineering, CAD/CAM and CNC programming — connecting design intent to what can be machined, assembled and validated on the shop floor.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#contact">
+          Professional contact
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn" href="#projects">View engineering projects</a>
+      </div>
+    </div>
+
+    <dl class="hero-meta reveal" aria-label="Key technologies">
+      <div><dt>Design</dt><dd>SOLIDWORKS</dd></div>
+      <div><dt>CAM</dt><dd>Mastercam · SolidCAM · WorkNC</dd></div>
+      <div><dt>Machining</dt><dd>CNC · Wire EDM</dd></div>
+      <div><dt>Credentials</dt><dd>CSWE · CSWPA-DT</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section id="profile" aria-labelledby="profile-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 — Professional Profile</p>
+      <h2 id="profile-title">Engineering built around manufacturability.</h2>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-text reveal">
+        <p>Ismail Cherif is a mechanical design and manufacturing specialist working across product development, mold and tooling engineering, CAD/CAM and CNC production.</p>
+        <p>His work covers the full chain from 3D design and technical analysis to toolpath strategy, machining and process improvement, with attention to precision, tolerance logic and the practical constraints of industrial manufacturing.</p>
+        <p>The focus is simple: designs that are clear to produce, tooling that performs reliably, and engineering decisions that can be explained and verified.</p>
+        <!-- PLACEHOLDER: add a short personal statement, current role and location if desired. -->
+      </div>
+
+      <aside class="spec-sheet reveal" aria-label="Profile summary">
+        <h3>Profile summary</h3>
+        <ul>
+          <li><span>Positioning</span><span>Mechanical Design &amp; Manufacturing</span></li>
+          <li><span>Domains</span><span>Design · Tooling · CAD/CAM · CNC</span></li>
+          <li><span>Primary CAD</span><span>SOLIDWORKS</span></li>
+          <li><span>Primary CAM</span><span>Mastercam · SolidCAM · WorkNC</span></li>
+          <li><span>Current role</span><span class="placeholder-tag">[PLACEHOLDER]</span></li>
+          <li><span>Education</span><span class="placeholder-tag">[PLACEHOLDER]</span></li>
+          <li><span>Experience</span><span class="placeholder-tag">[PLACEHOLDER — verified]</span></li>
+          <li><span>Location</span><span class="placeholder-tag">[PLACEHOLDER]</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE ============ -->
+<section class="section--alt" id="expertise" aria-labelledby="expertise-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 — Engineering Expertise</p>
+      <h2 id="expertise-title">Six disciplines, one connected workflow.</h2>
+      <p>Capabilities organized by the stage of the engineering process where they are applied.</p>
+    </div>
+
+    <div class="expertise-grid">
+      <article class="exp-card reveal">
+        <span class="exp-num">01</span>
+        <h3>Mechanical Design</h3>
+        <p>Parametric 3D modelling and product development with manufacturing in mind.</p>
+        <ul>
+          <li>Part, assembly and detailing in SOLIDWORKS</li>
+          <li>Design for manufacturability</li>
+          <li>Technical drawings and documentation</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <span class="exp-num">02</span>
+        <h3>Mold &amp; Tooling Engineering</h3>
+        <p>Design and manufacture of molds and industrial tooling.</p>
+        <ul>
+          <li>Mold and tool design</li>
+          <li>Tooling manufacturing planning</li>
+          <li>Wire EDM for precision tooling components</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <span class="exp-num">03</span>
+        <h3>CAD / CAM</h3>
+        <p>Translating validated 3D models into machining strategies.</p>
+        <ul>
+          <li>Mastercam, SolidCAM and WorkNC</li>
+          <li>Toolpath strategy and verification</li>
+          <li>CAD-to-CAM data preparation</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <span class="exp-num">04</span>
+        <h3>CNC Manufacturing</h3>
+        <p>Programming and machining of precision components.</p>
+        <ul>
+          <li>CNC programming and set-up logic</li>
+          <li>Machining process planning</li>
+          <li>Wire EDM operations</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <span class="exp-num">05</span>
+        <h3>Engineering Analysis</h3>
+        <p>Structured technical analysis and mechanical problem-solving.</p>
+        <ul>
+          <li>Root-cause investigation of mechanical issues</li>
+          <li>Design and process trade-off evaluation</li>
+          <li>Tolerance and fit considerations</li>
+        </ul>
+      </article>
+
+      <article class="exp-card reveal">
+        <span class="exp-num">06</span>
+        <h3>Industrial Development</h3>
+        <p>Improving processes and developing engineering projects end to end.</p>
+        <ul>
+          <li>Industrial process improvement</li>
+          <li>Engineering project development</li>
+          <li>Manufacturing engineering support</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 — Engineering Projects</p>
+      <h2 id="projects-title">Structured technical case studies.</h2>
+      <p>Each case follows the same seven-stage engineering structure, from overview to validated results.</p>
+    </div>
+
+    <p class="notice reveal"><strong>Content pending.</strong> The case studies below are structural templates. Replace each placeholder with verified project information. Do not publish confidential drawings, machine parameters, production data, client or employer names unless explicitly authorised.</p>
+
+    <div class="project-list">
+
+      <!-- ===== PROJECT TEMPLATE 01 ===== -->
+      <article class="project reveal" aria-labelledby="p1-title">
+        <div class="project-head">
+          <div class="project-visual" aria-hidden="true">
+            <div class="grid-bg"></div>
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 52 40 66l30-14V28L40 14 10 28z"/><path d="M10 28l30 14 30-14M40 42v24"/></svg>
+            <small>Image placeholder</small>
+          </div>
+          <div>
+            <div class="project-meta">
+              <span class="chip chip--accent">Mechanical Design</span>
+              <span class="chip">Category: [PLACEHOLDER]</span>
+              <span class="chip">Year: [PLACEHOLDER]</span>
+            </div>
+            <h3 id="p1-title">Project 01 — Title to be added</h3>
+            <p class="project-summary">[PLACEHOLDER] One or two sentences describing the component or system, its function and your role. Keep the description non-confidential.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Technical case study</summary>
+          <div class="case">
+            <div class="case-item"><h4><b>01</b> Project Overview</h4><p>[PLACEHOLDER] Context, purpose and scope of the project.</p></div>
+            <div class="case-item"><h4><b>02</b> Engineering Challenge</h4><p>[PLACEHOLDER] The technical problem or constraint to be solved.</p></div>
+            <div class="case-item"><h4><b>03</b> Technical Analysis</h4><p>[PLACEHOLDER] Methods, assumptions and analysis performed.</p></div>
+            <div class="case-item"><h4><b>04</b> Design &amp; Development</h4><p>[PLACEHOLDER] Design decisions, iterations and tools used.</p></div>
+            <div class="case-item"><h4><b>05</b> Manufacturing Approach</h4><p>[PLACEHOLDER] Process route, machining or tooling strategy.</p></div>
+            <div class="case-item"><h4><b>06</b> Validation</h4><p>[PLACEHOLDER] How the design or part was checked and verified.</p></div>
+            <div class="case-item case-item--wide"><h4><b>07</b> Results</h4><p>[PLACEHOLDER] Verified outcomes only. Do not include figures that cannot be substantiated.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <!-- ===== PROJECT TEMPLATE 02 ===== -->
+      <article class="project reveal" aria-labelledby="p2-title">
+        <div class="project-head">
+          <div class="project-visual" aria-hidden="true">
+            <div class="grid-bg"></div>
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="14" width="56" height="20"/><rect x="12" y="46" width="56" height="20"/><path d="M30 34v12M50 34v12M24 24h8M48 24h8M24 56h8M48 56h8"/></svg>
+            <small>Image placeholder</small>
+          </div>
+          <div>
+            <div class="project-meta">
+              <span class="chip chip--accent">Mold &amp; Tooling</span>
+              <span class="chip">Category: [PLACEHOLDER]</span>
+              <span class="chip">Year: [PLACEHOLDER]</span>
+            </div>
+            <h3 id="p2-title">Project 02 — Title to be added</h3>
+            <p class="project-summary">[PLACEHOLDER] Short, non-confidential description of the mold or tooling project and your contribution.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Technical case study</summary>
+          <div class="case">
+            <div class="case-item"><h4><b>01</b> Project Overview</h4><p>[PLACEHOLDER] Context, purpose and scope of the project.</p></div>
+            <div class="case-item"><h4><b>02</b> Engineering Challenge</h4><p>[PLACEHOLDER] The technical problem or constraint to be solved.</p></div>
+            <div class="case-item"><h4><b>03</b> Technical Analysis</h4><p>[PLACEHOLDER] Methods, assumptions and analysis performed.</p></div>
+            <div class="case-item"><h4><b>04</b> Design &amp; Development</h4><p>[PLACEHOLDER] Design decisions, iterations and tools used.</p></div>
+            <div class="case-item"><h4><b>05</b> Manufacturing Approach</h4><p>[PLACEHOLDER] Process route, machining or tooling strategy.</p></div>
+            <div class="case-item"><h4><b>06</b> Validation</h4><p>[PLACEHOLDER] How the design or part was checked and verified.</p></div>
+            <div class="case-item case-item--wide"><h4><b>07</b> Results</h4><p>[PLACEHOLDER] Verified outcomes only. Do not include figures that cannot be substantiated.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <!-- ===== PROJECT TEMPLATE 03 ===== -->
+      <article class="project reveal" aria-labelledby="p3-title">
+        <div class="project-head">
+          <div class="project-visual" aria-hidden="true">
+            <div class="grid-bg"></div>
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="40" cy="40" r="22"/><circle cx="40" cy="40" r="8"/><path d="M40 8v14M40 58v14M8 40h14M58 40h14"/></svg>
+            <small>Image placeholder</small>
+          </div>
+          <div>
+            <div class="project-meta">
+              <span class="chip chip--accent">CAD / CAM / CNC</span>
+              <span class="chip">Category: [PLACEHOLDER]</span>
+              <span class="chip">Year: [PLACEHOLDER]</span>
+            </div>
+            <h3 id="p3-title">Project 03 — Title to be added</h3>
+            <p class="project-summary">[PLACEHOLDER] Short, non-confidential description of the machined part or CAM programming project and your contribution.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Technical case study</summary>
+          <div class="case">
+            <div class="case-item"><h4><b>01</b> Project Overview</h4><p>[PLACEHOLDER] Context, purpose and scope of the project.</p></div>
+            <div class="case-item"><h4><b>02</b> Engineering Challenge</h4><p>[PLACEHOLDER] The technical problem or constraint to be solved.</p></div>
+            <div class="case-item"><h4><b>03</b> Technical Analysis</h4><p>[PLACEHOLDER] Methods, assumptions and analysis performed.</p></div>
+            <div class="case-item"><h4><b>04</b> Design &amp; Development</h4><p>[PLACEHOLDER] Design decisions, iterations and tools used.</p></div>
+            <div class="case-item"><h4><b>05</b> Manufacturing Approach</h4><p>[PLACEHOLDER] Process route, machining or tooling strategy.</p></div>
+            <div class="case-item"><h4><b>06</b> Validation</h4><p>[PLACEHOLDER] How the design or part was checked and verified.</p></div>
+            <div class="case-item case-item--wide"><h4><b>07</b> Results</h4><p>[PLACEHOLDER] Verified outcomes only. Do not include figures that cannot be substantiated.</p></div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAD / CAM / CNC ============ -->
+<section class="section--alt" id="cadcam" aria-labelledby="cadcam-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 — CAD / CAM / CNC</p>
+      <h2 id="cadcam-title">From model to machined part.</h2>
+      <p>The software and manufacturing technologies used across design, programming and production.</p>
+    </div>
+
+    <div class="stack-grid">
+      <article class="stack-card reveal">
+        <header><h3>SOLIDWORKS</h3><span class="tag">CAD</span></header>
+        <p>Primary design environment for 3D modelling, assemblies and manufacturing documentation.</p>
+        <ul>
+          <li>Parametric part and assembly design</li>
+          <li>Technical drawings</li>
+          <li>Data preparation for CAM</li>
+        </ul>
+      </article>
+
+      <article class="stack-card reveal">
+        <header><h3>Mastercam</h3><span class="tag">CAM</span></header>
+        <p>Toolpath programming and machining strategy development.</p>
+        <ul>
+          <li>Milling and turning programming</li>
+          <li>Toolpath simulation and verification</li>
+          <li>Post-processing for CNC controls</li>
+        </ul>
+      </article>
+
+      <article class="stack-card reveal">
+        <header><h3>SolidCAM</h3><span class="tag">CAM</span></header>
+        <p>CAM programming integrated with the SOLIDWORKS environment.</p>
+        <ul>
+          <li>Associative CAD/CAM workflow</li>
+          <li>Machining strategy definition</li>
+          <li>Program generation and checking</li>
+        </ul>
+      </article>
+
+      <article class="stack-card reveal">
+        <header><h3>WorkNC</h3><span class="tag">CAM</span></header>
+        <p>CAM for complex surfaces, typical of mold and tooling machining.</p>
+        <ul>
+          <li>3D surface machining strategies</li>
+          <li>Mold and die machining</li>
+          <li>Collision-aware toolpath preparation</li>
+        </ul>
+      </article>
+
+      <article class="stack-card reveal">
+        <header><h3>CNC Machining</h3><span class="tag">Manufacturing</span></header>
+        <p>Practical machining knowledge that informs both design and programming.</p>
+        <ul>
+          <li>Process planning and set-up logic</li>
+          <li>Tooling and cutting strategy selection</li>
+          <li>Machining of precision components</li>
+        </ul>
+      </article>
+
+      <article class="stack-card reveal">
+        <header><h3>Wire EDM</h3><span class="tag">Manufacturing</span></header>
+        <p>Electrical discharge wire cutting for precise tooling components and profiles.</p>
+        <ul>
+          <li>Wire EDM operation</li>
+          <li>Precision profile and tooling component production</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="workflow reveal">
+      <h3>Integrated engineering workflow</h3>
+      <ol class="flow" aria-label="Engineering workflow">
+        <li><span>01</span><strong>Design</strong><em>3D model and requirements in SOLIDWORKS</em></li>
+        <li><span>02</span><strong>Analyze</strong><em>Manufacturability, tolerances and constraints</em></li>
+        <li><span>03</span><strong>Program</strong><em>Toolpath strategy in Mastercam, SolidCAM or WorkNC</em></li>
+        <li><span>04</span><strong>Machine</strong><em>CNC and Wire EDM production</em></li>
+        <li><span>05</span><strong>Verify</strong><em>Inspection and feedback into the design</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications" aria-labelledby="cert-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">05 — Certifications</p>
+      <h2 id="cert-title">Professional credentials.</h2>
+      <p>SOLIDWORKS certifications listed with their official designations. Certificate images and verification links can be added below.</p>
+    </div>
+
+    <div class="cert-grid">
+      <article class="cert reveal">
+        <div class="cert-top">
+          <div class="cert-badge" aria-hidden="true">CSWE</div>
+          <div>
+            <p class="abbr">CSWE</p>
+            <h3>Certified SOLIDWORKS Expert</h3>
+          </div>
+        </div>
+        <p>SOLIDWORKS certification at Expert level, issued by Dassault Systèmes SOLIDWORKS.</p>
+        <dl>
+          <dt>Issuer</dt><dd>Dassault Systèmes SOLIDWORKS</dd>
+          <dt>Date earned</dt><dd class="placeholder-tag">[PLACEHOLDER]</dd>
+          <dt>Credential ID</dt><dd class="placeholder-tag">[PLACEHOLDER]</dd>
+        </dl>
+        <div class="cert-actions">
+          <!-- PLACEHOLDER: replace href="#" with the verification URL and remove aria-disabled -->
+          <a class="btn btn--small" href="#" aria-disabled="true" tabindex="-1">Verify credential (link pending)</a>
+        </div>
+      </article>
+
+      <article class="cert reveal">
+        <div class="cert-top">
+          <div class="cert-badge" aria-hidden="true">CSWPA<br>DT</div>
+          <div>
+            <p class="abbr">CSWPA-DT</p>
+            <h3>Certified SOLIDWORKS Professional Advanced — Drawing Tools</h3>
+          </div>
+        </div>
+        <p>Advanced professional SOLIDWORKS certification in the Drawing Tools discipline, issued by Dassault Systèmes SOLIDWORKS.</p>
+        <dl>
+          <dt>Issuer</dt><dd>Dassault Systèmes SOLIDWORKS</dd>
+          <dt>Date earned</dt><dd class="placeholder-tag">[PLACEHOLDER]</dd>
+          <dt>Credential ID</dt><dd class="placeholder-tag">[PLACEHOLDER]</dd>
+        </dl>
+        <div class="cert-actions">
+          <a class="btn btn--small" href="#" aria-disabled="true" tabindex="-1">Verify credential (link pending)</a>
+        </div>
+      </article>
+    </div>
+    <!-- PLACEHOLDER: add further verified credentials (education, training) by duplicating a .cert article. -->
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section--alt" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">06 — Professional Contact</p>
+      <h2 id="contact-title">Let’s discuss your engineering project.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="contact-lead">Available for professional enquiries in mechanical design, mold and tooling, CAD/CAM programming and CNC manufacturing.</p>
+        <p>Please include a short description of the component or process, the materials involved and any relevant timelines. Avoid sending confidential drawings in a first message.</p>
+      </div>
+
+      <div class="channels reveal">
+        <!-- PLACEHOLDER: replace each value and set a real href on the link. -->
+        <a class="channel" href="mailto:your.verified@email.example">
+          <span class="ch-label">Email</span><span class="ch-value is-placeholder">[ADD VERIFIED EMAIL]</span>
+        </a>
+        <a class="channel" href="https://www.linkedin.com/">
+          <span class="ch-label">LinkedIn</span><span class="ch-value is-placeholder">[ADD LINKEDIN PROFILE URL]</span>
+        </a>
+        <a class="channel" href="https://github.com/">
+          <span class="ch-label">GitHub</span><span class="ch-value is-placeholder">[ADD GITHUB PROFILE — OPTIONAL]</span>
+        </a>
+        <div class="channel">
+          <span class="ch-label">Location</span><span class="ch-value is-placeholder">[ADD CITY / COUNTRY — OPTIONAL]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Ismail Cherif. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document.documentElement;
+  doc.classList.add('js');
+
+  /* Year */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* Generate gear teeth for hero drawing (decorative) */
+  var teeth = document.getElementById('teeth');
+  if (teeth) {
+    var ns = 'http://www.w3.org/2000/svg', cx = 300, cy = 300, r1 = 190, r2 = 214, n = 24, step = 2 * Math.PI / n, pts = '';
+    for (var i = 0; i < n; i++) {
+      var a = i * step, w = step * 0.22, a2 = a + step / 2;
+      pts += (i ? 'L' : 'M') +
+        (cx + r1 * Math.cos(a - w * 1.6)).toFixed(1) + ' ' + (cy + r1 * Math.sin(a - w * 1.6)).toFixed(1) +
+        'L' + (cx + r2 * Math.cos(a - w)).toFixed(1) + ' ' + (cy + r2 * Math.sin(a - w)).toFixed(1) +
+        'L' + (cx + r2 * Math.cos(a + w)).toFixed(1) + ' ' + (cy + r2 * Math.sin(a + w)).toFixed(1) +
+        'L' + (cx + r1 * Math.cos(a + w * 1.6)).toFixed(1) + ' ' + (cy + r1 * Math.sin(a + w * 1.6)).toFixed(1) +
+        'L' + (cx + r1 * Math.cos(a2)).toFixed(1) + ' ' + (cy + r1 * Math.sin(a2)).toFixed(1);
+    }
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', pts + 'Z');
+    teeth.appendChild(p);
+  }
+
+  /* Header state */
+  var header = document.querySelector('.site-header');
+  function onScroll(){ header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile navigation */
+  var toggle = document.querySelector('.nav-toggle');
+  var list = document.getElementById('primary-nav');
+  function setMenu(open){
+    toggle.setAttribute('aria-expanded', String(open));
+    list.classList.toggle('is-open', open);
+  }
+  toggle.addEventListener('click', function(){
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  list.addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false); toggle.focus();
+    }
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 900) setMenu(false);
+  });
+
+  /* Active section highlighting */
+  var links = [].slice.call(list.querySelectorAll('a[href^="#"]:not(.nav-cta)'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          links.forEach(function(a){ a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+          var a = map[en.target.id];
+          if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* Reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* Prevent navigation on unfinished placeholder links */
+  document.querySelectorAll('a[href="#"][aria-disabled="true"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>
