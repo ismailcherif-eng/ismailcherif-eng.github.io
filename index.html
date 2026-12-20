@@ -10,7 +10,7 @@
 <meta property="og:description" content="Mechanical design, mold &amp; tooling, CAD/CAM and CNC engineering.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101214'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h18' stroke='%2338bdf8' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
-
+<link rel="stylesheet" href="./assets/css/viewer3d.css">
 
 <style>
 /* ---------- Design tokens ---------- */
@@ -529,7 +529,8 @@ a.channel:hover{background:var(--surface-2)}
     <div id="projects-list" class="project-list"></div>
     </div>
     <p id="projects-empty" class="is-hidden">Selected engineering projects demonstrating expertise in mechanical design, tooling development, CAD/CAM engineering, and precision manufacturing.</p>
-  </div>
+<div id="bidon-viewer"></div>  
+</div>
 </section>
 
 <!-- ============ CAD / CAM / CNC ============ -->
@@ -683,5 +684,13 @@ a.channel:hover{background:var(--surface-2)}
 </footer>
 <script src="/assets/js/projects.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
+<script type="module">
+  import { initModelViewer } from "./assets/js/viewer3d.js";
+
+  initModelViewer({
+    containerId: "bidon-viewer",
+    modelUrl: "./assets/models/bidon_v1.glb",
+  });
+</script>  
 </body>
 </html>
