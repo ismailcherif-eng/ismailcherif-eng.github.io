@@ -17,38 +17,42 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const header = $('.site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   const toggle = $('.nav-toggle');
   const navList = $('#primary-nav');
-  const setMenu = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    navList.classList.toggle('is-open', open);
-  };
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  navList.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
-  });
-  window.addEventListener('resize', () => { if (window.innerWidth > 1120) setMenu(false); });
+  if (toggle && navList) {
+    const setMenu = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      navList.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    navList.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1120) setMenu(false); });
 
-  // Active section highlight
-  const links = $$('a[href^="#"]:not(.nav-cta)', navList);
-  const linkMap = {};
-  links.forEach((a) => { linkMap[a.getAttribute('href').slice(1)] = a; });
-  const spied = Object.keys(linkMap).map((id) => document.getElementById(id)).filter(Boolean);
-  if ('IntersectionObserver' in window && spied.length) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
-        const a = linkMap[en.target.id];
-        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    spied.forEach((s) => spy.observe(s));
+    // Active section highlight
+    const links = $$('a[href^="#"]:not(.nav-cta)', navList);
+    const linkMap = {};
+    links.forEach((a) => { linkMap[a.getAttribute('href').slice(1)] = a; });
+    const spied = Object.keys(linkMap).map((id) => document.getElementById(id)).filter(Boolean);
+    if ('IntersectionObserver' in window && spied.length) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+          const a = linkMap[en.target.id];
+          if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      spied.forEach((s) => spy.observe(s));
+    }
   }
 
   // Reveal on scroll
@@ -87,32 +91,50 @@
     return n;
   };
 
+  const normalizeMedia = (m) => (Array.isArray(m) ? m : m ? [m] : []).filter(Boolean);
+
+  function buildMediaItem(m) {
+    if (m.type === 'placeholder') {
+      return el('figure', { class: 'project-placeholder' },
+        el('div', { class: 'ph-box', role: 'img', 'aria-label': m.alt || 'Image to be added' },
+          el('span', { text: 'Image placeholder' })),
+        m.caption ? el('figcaption', { text: m.caption }) : null);
+    }
+    if (!m.src) return null;
+    if (m.type === 'document') {
+      return el('a', { class: 'project-doc', href: m.src, target: '_blank', rel: 'noopener noreferrer',
+        text: (m.caption || 'Open document') + ' ↗' });
+    }
+    return el('figure', {},
+      el('img', { src: m.src, alt: m.alt || '', loading: 'lazy', decoding: 'async', width: m.width, height: m.height }),
+      m.caption ? el('figcaption', { text: m.caption }) : null);
+  }
+
   function buildProject(p, index) {
     const headingId = 'proj-' + index;
     const art = el('article', { class: 'project card', id: p.id, 'aria-labelledby': headingId });
 
     const meta = [p.category, p.year].filter(Boolean).join(' · ');
-    art.append(el('header', { class: 'project-head' },
+    const head = el('header', { class: 'project-head' },
       meta ? el('p', { class: 'project-meta', text: meta }) : null,
       el('h3', { id: headingId, text: p.title }),
-      p.summary ? el('p', { text: p.summary }) : null
-    ));
+      p.summary ? el('p', { text: p.summary }) : null);
 
-    if (Array.isArray(p.media) && p.media.length) {
-      const wrap = el('div', { class: 'project-media' });
-      p.media.forEach((m) => {
-        if (!m || !m.src) return;
-        if (m.type === 'document') {
-          wrap.append(el('a', { class: 'project-doc', href: m.src, target: '_blank', rel: 'noopener noreferrer', text: (m.caption || 'Open document') + ' ↗' }));
-        } else {
-          wrap.append(el('figure', {},
-            el('img', { src: m.src, alt: m.alt || '', loading: 'lazy', decoding: 'async', width: m.width, height: m.height }),
-            m.caption ? el('figcaption', { text: m.caption }) : null
-          ));
-        }
-      });
-      if (wrap.children.length) art.append(wrap);
+    if (Array.isArray(p.tools) && p.tools.length) {
+      const tl = el('ul', { class: 'tags project-tools', 'aria-label': 'Tools used' });
+      p.tools.forEach((t) => tl.append(el('li', { text: t })));
+      head.append(tl);
     }
+    art.append(head);
+
+    if (Array.isArray(p.highlights) && p.highlights.length) {
+      const hl = el('ul', { class: 'project-highlights' });
+      p.highlights.forEach((h) => hl.append(el('li', { text: h })));
+      art.append(el('div', { class: 'project-hl' }, el('h4', { class: 'mono-title', text: 'Key highlights' }), hl));
+    }
+
+    const items = normalizeMedia(p.media).map(buildMediaItem).filter(Boolean);
+    if (items.length) art.append(el('div', { class: 'project-media' }, items));
 
     const grid = el('div', { class: 'stage-grid' });
     STAGES.forEach(([key, label], i) => {
@@ -121,8 +143,7 @@
       const paragraphs = String(text).split(/\n{2,}/).map((t) => el('p', { text: t.trim() }));
       grid.append(el('section', { class: 'stage' },
         el('h4', {}, el('b', { text: String(i + 1).padStart(2, '0') }), label),
-        paragraphs
-      ));
+        paragraphs));
     });
     if (grid.children.length) art.append(grid);
     return art;
@@ -133,6 +154,7 @@
     const empty = $('#projects-empty');
     if (!host) return;
     const list = (window.PROJECTS || []).filter((p) => p && p.published === true && p.title);
+    host.textContent = '';
     list.forEach((p, i) => host.append(buildProject(p, i)));
     if (empty && list.length) empty.hidden = true;
   })();
@@ -149,7 +171,7 @@
       o: ['Manufacturing-ready model', 'Drawing package'] },
     { t: 'Technical Analysis',
       i: ['Draft model and drawings'],
-      a: ['Manufacturability review', 'Tolerance and fit checks', 'Identification of risk features', 'Comparison of alternatives'],
+      a: ['Manufacturability review', 'Stress and deflection analysis (FEA)', 'Tolerance and fit checks', 'Comparison of alternatives'],
       o: ['Documented design decisions', 'Revised, released geometry'] },
     { t: 'CAD / CAM Programming',
       i: ['Released geometry', 'Machine and tooling constraints'],
@@ -210,64 +232,78 @@
     const bar = $('#viewer-progress');
     const pct = $('#viewer-percent');
     const errText = $('#viewer-error-text');
-    const DEFAULT_ERR = errText.textContent;
+    const DEFAULT_ERR = errText ? errText.textContent : '';
     const url = root.dataset.model || 'assets/models/featured-part.glb';
+
+    // Toolbar buttons (any button that is missing in the HTML is simply skipped)
     const btn = {
-      zin: $('#tb-zoom-in'), zout: $('#tb-zoom-out'), pan: $('#tb-pan'),
+      rotate: $('#tb-rotate'), pan: $('#tb-pan'),
+      zin: $('#tb-zoom-in'), zout: $('#tb-zoom-out'),
       auto: $('#tb-auto'), reset: $('#tb-reset'), fs: $('#tb-fs')
     };
+    const on = (b, ev, fn) => { if (b) b.addEventListener(ev, fn); };
+    const aria = (b, name, v) => { if (b) b.setAttribute(name, String(v)); };
 
     let api = null, started = false, cleanup = null;
     let autoRotate = !reduceMotion;
     let panMode = false;
 
     // Optional caption
-    if (root.dataset.title) {
+    if (root.dataset.title && $('#viewer-caption')) {
       $('#viewer-caption').hidden = false;
       $('#viewer-caption-title').textContent = root.dataset.title;
       $('#viewer-caption-text').textContent = root.dataset.description || '';
     }
 
     const setState = (s) => {
-      overlay.dataset.state = s;
+      if (overlay) overlay.dataset.state = s;
       const ready = s === 'ready';
-      Object.values(btn).forEach((b) => { b.disabled = !ready; });
+      Object.values(btn).forEach((b) => { if (b) b.disabled = !ready; });
     };
     const setProgress = (f) => {
-      bar.style.width = Math.round(f * 100) + '%';
-      pct.textContent = f > 0 ? Math.round(f * 100) + '%' : '';
+      if (bar) bar.style.width = Math.round(f * 100) + '%';
+      if (pct) pct.textContent = f > 0 ? Math.round(f * 100) + '%' : '';
     };
     const fail = (message) => {
       if (cleanup) { cleanup(); cleanup = null; }
       api = null;
-      errText.textContent = message || DEFAULT_ERR;
+      if (errText) errText.textContent = message || DEFAULT_ERR;
       setState('error');
     };
 
-    function setAuto(on) { autoRotate = on; btn.auto.setAttribute('aria-pressed', String(on)); if (api) api.setAuto(on); }
-    function setPan(on) { panMode = on; btn.pan.setAttribute('aria-pressed', String(on)); if (api) api.setPan(on); }
+    function setAuto(v) { autoRotate = v; aria(btn.auto, 'aria-pressed', v); if (api) api.setAuto(v); }
+    function setPan(v) {
+      panMode = v;
+      aria(btn.pan, 'aria-pressed', v);
+      aria(btn.rotate, 'aria-pressed', !v);
+      if (api) api.setPan(v);
+    }
+    aria(btn.rotate, 'aria-pressed', true);
 
-    /* ---- Toolbar wiring (attached once; actions are no-ops until ready) ---- */
-    btn.zin.addEventListener('click', () => api && api.zoom(0.72));
-    btn.zout.addEventListener('click', () => api && api.zoom(1 / 0.72));
-    btn.reset.addEventListener('click', () => api && api.reset());
-    btn.auto.addEventListener('click', () => setAuto(!autoRotate));
-    btn.pan.addEventListener('click', () => setPan(!panMode));
+    /* ---- Toolbar wiring (actions do nothing until the model is ready) ---- */
+    on(btn.zin, 'click', () => api && api.zoom(0.72));
+    on(btn.zout, 'click', () => api && api.zoom(1 / 0.72));
+    on(btn.reset, 'click', () => api && api.reset());
+    on(btn.auto, 'click', () => setAuto(!autoRotate));
+    on(btn.pan, 'click', () => setPan(true));
+    on(btn.rotate, 'click', () => setPan(false));
 
-    // Full screen (native API, with a CSS fallback for browsers that lack it, e.g. iPhone Safari)
+    // Full screen (native API, with a CSS fallback, e.g. for iPhone Safari)
     const isFs = () => document.fullscreenElement === root || root.classList.contains('is-expanded');
     const syncFs = () => {
-      const on = isFs();
-      btn.fs.setAttribute('aria-pressed', String(on));
-      btn.fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
-      btn.fs.title = on ? 'Exit full screen' : 'Full screen';
+      const v = isFs();
+      aria(btn.fs, 'aria-pressed', v);
+      if (btn.fs) {
+        btn.fs.setAttribute('aria-label', v ? 'Exit full screen' : 'Enter full screen');
+        btn.fs.title = v ? 'Exit full screen' : 'Full screen';
+      }
     };
     const collapse = () => {
       root.classList.remove('is-expanded');
       document.body.classList.remove('no-scroll');
       syncFs();
     };
-    btn.fs.addEventListener('click', () => {
+    on(btn.fs, 'click', () => {
       if (isFs()) {
         if (document.fullscreenElement) document.exitFullscreen();
         collapse();
@@ -279,7 +315,7 @@
     document.addEventListener('fullscreenchange', syncFs);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-expanded')) collapse(); });
 
-    $('#viewer-retry').addEventListener('click', () => { started = false; start(); });
+    on($('#viewer-retry'), 'click', () => { started = false; start(); });
 
     /* ---- Loading ---- */
     async function start() {
@@ -288,7 +324,7 @@
       setState('loading');
       setProgress(0);
 
-      // 1) Is there a model file at all? (avoids downloading the 3D engine for nothing)
+      // 1) Is there a model file at all?
       let status = 0;
       try {
         let r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
@@ -304,7 +340,7 @@
       }
       if (status < 200 || status >= 300) return fail();
 
-      // 2) Load the pinned Three.js build lazily
+      // 2) Load the pinned Three.js build (needs the importmap in <head>)
       let THREE, OrbitControls, GLTFLoader, RoomEnvironment;
       try {
         const mods = await Promise.all([
@@ -322,7 +358,7 @@
         return fail('The 3D engine could not be loaded. Please check your connection and try again.');
       }
 
-      // 3) Renderer / scene
+      // 3) Renderer and scene
       let renderer;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -357,13 +393,14 @@
       controls.listenToKeyEvents(canvas);
 
       let raf = 0, idle = 0, visible = true, tween = null;
-      let modelSize = 1, defaultDir = new THREE.Vector3(0.8, 0.55, 0.9).normalize();
+      let modelSize = 1, modelRoot = null;
+      const defaultDir = new THREE.Vector3(0.8, 0.55, 0.9).normalize();
 
       const tick = (now) => {
         raf = 0;
         if (!visible || document.hidden) return;
         if (tween) {
-          let k = Math.min(1, (now - tween.t0) / tween.dur);
+          const k = Math.min(1, (now - tween.t0) / tween.dur);
           const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
           camera.position.lerpVectors(tween.p0, tween.p1, e);
           controls.target.lerpVectors(tween.c0, tween.c1, e);
@@ -392,18 +429,22 @@
       ro.observe(stage);
       resize();
 
-      const io = 'IntersectionObserver' in window ? new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); }) : null;
-      if (io) io.observe(root);
+      const vis = 'IntersectionObserver' in window
+        ? new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); })
+        : null;
+      if (vis) vis.observe(root);
       const onVis = () => kick();
       document.addEventListener('visibilitychange', onVis);
 
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail('The 3D display was interrupted. Please try again.'); });
+      canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        fail('The 3D display was interrupted. Please try again.');
+      });
 
-      let modelRoot = null;
       cleanup = () => {
         cancelAnimationFrame(raf);
         ro.disconnect();
-        if (io) io.disconnect();
+        if (vis) vis.disconnect();
         document.removeEventListener('visibilitychange', onVis);
         controls.dispose();
         if (modelRoot) modelRoot.traverse((o) => {
@@ -437,7 +478,7 @@
 
       const grid = new THREE.GridHelper(modelSize * 3, 24, 0x6a778a, 0x394659);
       grid.position.y = -size.y / 2;
-      grid.material.transparent = true;
+     grid.material.transparent = true;
       grid.material.opacity = 0.35;
       scene.add(grid);
 
@@ -456,13 +497,18 @@
       controls.target.set(0, 0, 0);
       controls.minDistance = d0 * 0.15;
       controls.maxDistance = d0 * 4;
+      controls.autoRotateSpeed = 1.2;
       controls.update();
 
       const go = (pos, target) => {
         if (reduceMotion) {
           camera.position.copy(pos); controls.target.copy(target); controls.update(); kick(); return;
         }
-        tween = { t0: performance.now(), dur: 450, p0: camera.position.clone(), c0: controls.target.clone(), p1: pos.clone(), c1: target.clone() };
+        tween = {
+          t0: performance.now(), dur: 450,
+          p0: camera.position.clone(), c0: controls.target.clone(),
+          p1: pos.clone(), c1: target.clone()
+        };
         kick();
       };
 
@@ -474,4 +520,39 @@
           go(controls.target.clone().add(dir), controls.target.clone());
         },
         reset() { go(home(), new THREE.Vector3()); },
-        setAuto(on) { controls.autoRotate
+        setAuto(v) { controls.autoRotate = v; kick(); },
+        setPan(v) {
+          controls.mouseButtons.LEFT = v ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+          controls.mouseButtons.RIGHT = v ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+          controls.touches.ONE = v ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+          controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
+        }
+      };
+      api.setAuto(autoRotate);
+      api.setPan(panMode);
+      aria(btn.auto, 'aria-pressed', autoRotate);
+
+      canvas.addEventListener('keydown', (e) => {
+        if (e.key === '+' || e.key === '=') { e.preventDefault(); api.zoom(0.72); }
+        else if (e.key === '-' || e.key === '_') { e.preventDefault(); api.zoom(1 / 0.72); }
+        else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); api.reset(); }
+      });
+
+      setState('ready');
+      kick();
+    }
+
+    // Start only when the viewer approaches the screen, so it never slows the first load.
+    if ('IntersectionObserver' in window) {
+      const lazy = new IntersectionObserver((en, obs) => {
+        if (en[0].isIntersecting) { obs.disconnect(); start(); }
+      }, { rootMargin: '300px' });
+      lazy.observe(root);
+    } else {
+      start();
+    }
+    syncFs();
+  }
+
+  initViewer();
+})();
