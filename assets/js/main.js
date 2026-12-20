@@ -233,7 +233,7 @@
     const pct = $('#viewer-percent');
     const errText = $('#viewer-error-text');
     const DEFAULT_ERR = errText ? errText.textContent : '';
-    const url = root.dataset.model || 'assets/models/featured-part.glb';
+   const url = root.dataset.model || 'assets/models/bidon_v1.glb';
 
     // Toolbar buttons (any button that is missing in the HTML is simply skipped)
     const btn = {
@@ -341,18 +341,20 @@
       if (status < 200 || status >= 300) return fail();
 
       // 2) Load the pinned Three.js build (needs the importmap in <head>)
-      let THREE, OrbitControls, GLTFLoader, RoomEnvironment;
+     let THREE, OrbitControls, GLTFLoader, RoomEnvironment, DRACOLoader;
       try {
         const mods = await Promise.all([
           import('three'),
           import('three/addons/controls/OrbitControls.js'),
           import('three/addons/loaders/GLTFLoader.js'),
           import('three/addons/environments/RoomEnvironment.js')
+          import('three/addons/loaders/DRACOLoader.js')
         ]);
         THREE = mods[0];
         OrbitControls = mods[1].OrbitControls;
         GLTFLoader = mods[2].GLTFLoader;
         RoomEnvironment = mods[3].RoomEnvironment;
+        DRACOLoader = mods[4].DRACOLoader;
       } catch (e) {
         console.error('[viewer] 3D engine failed to load', e);
         return fail('The 3D engine could not be loaded. Please check your connection and try again.');
@@ -458,11 +460,16 @@
       };
 
       // 4) Load the model
-      let gltf;
+     let gltf;
+      const draco = new DRACOLoader();
+      draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(draco);
       try {
         gltf = await new Promise((resolve, reject) => {
-          new GLTFLoader().load(url, resolve, (ev) => { if (ev.lengthComputable) setProgress(ev.loaded / ev.total); }, reject);
+          gltfLoader.load(url, resolve, (ev) => { if (ev.lengthComputable) setProgress(ev.loaded / ev.total); }, reject);
         });
+        draco.dispose();
       } catch (e) {
         console.error('[viewer] Model failed to load', e);
         return fail('The model file could not be read. It must be a valid GLB or glTF file.');
