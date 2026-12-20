@@ -343,11 +343,11 @@
       // 2) Load the pinned Three.js build (needs the importmap in <head>)
      let THREE, OrbitControls, GLTFLoader, RoomEnvironment, DRACOLoader;
       try {
-        const mods = await Promise.all([
+       const mods = await Promise.all([
           import('three'),
           import('three/addons/controls/OrbitControls.js'),
           import('three/addons/loaders/GLTFLoader.js'),
-          import('three/addons/environments/RoomEnvironment.js')
+          import('three/addons/environments/RoomEnvironment.js'),
           import('three/addons/loaders/DRACOLoader.js')
         ]);
         THREE = mods[0];
