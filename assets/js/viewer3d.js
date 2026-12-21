@@ -4,7 +4,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/
 
 export function initModelViewer({
   containerId,
-  modelUrl = "./assets/models/bidon_v1.glb",
+  modelUrl = "./assets/test.glb",
   backgroundColor = 0x13161a,
 }) {
   const host = document.getElementById(containerId);
