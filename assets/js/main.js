@@ -233,7 +233,7 @@
     const pct = $('#viewer-percent');
     const errText = $('#viewer-error-text');
     const DEFAULT_ERR = errText ? errText.textContent : '';
-   const url = root.dataset.model || 'assets/models/bidon_v1.glb';
+   const url = root.dataset.model || 'assets/test.glb';
 
     // Toolbar buttons (any button that is missing in the HTML is simply skipped)
     const btn = {
