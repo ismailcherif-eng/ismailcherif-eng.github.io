@@ -1,6 +1,7 @@
 .viewer-shell {
   position: relative;
   width: 100%;
+  max-width: 100%;
   height: 460px;
   border: 1px solid var(--line, #2a313b);
   border-radius: 10px;
