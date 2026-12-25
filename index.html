@@ -439,18 +439,39 @@ body.light{
 
 /* --- Grande photo dans l'accueil (reglez le cadrage ici) --- */
 .hero-photo{
-  margin:0;width:min(100%,360px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  margin:0;width:min(100%,460px);aspect-ratio:1/1;border-radius:18px;overflow:hidden;
   border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.28);
 }
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:84% 13%}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 @media (min-width:900px){
-  .hero-inner{grid-template-columns:minmax(0,1fr) 360px;align-items:center}
+  .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:center}
   .hero-photo{grid-column:2;grid-row:1}
   .hero-inner>div.reveal{grid-column:1;grid-row:1}
   .hero-meta{grid-column:1/-1}
 }
-@media (max-width:899px){.hero-photo{width:min(78vw,320px);justify-self:center}}
-
+@media (max-width:899px){
+  .hero-inner .hero-photo{
+    width:220px !important;
+    height:auto !important;
+    aspect-ratio:auto !important;
+    margin:20px auto !important;
+    justify-self:center;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    overflow:visible !important;
+  }
+  .hero-inner .hero-photo img{
+    display:block;
+    width:100% !important;
+    height:auto !important;
+    object-fit:contain !important;
+    transform:none !important;
+    border-radius:20px !important;
+    box-shadow:0 10px 28px rgba(8,58,130,.15);
+  }
+}
 /* --- Titres et boutons --- */
 .hero h1 span:last-child{
   -webkit-text-stroke:0;color:transparent;
@@ -954,7 +975,7 @@ body.light .hero-tag i {
   </div>
 
   <div class="container hero-inner">
-    <figure class="hero-photo"><img src="assets/photo.jpg" alt="Ismail Cherif" width="360" height="450"></figure>
+    <figure class="hero-photo"><img src="assets/logo.jpg" alt="Ismail Cherif" width="360" height="450"></figure>
     <div class="reveal">
       <p class="hero-tag"><i></i> Mechanical Design &amp; Manufacturing</p>
       <h1 id="hero-title"><span>Ismail</span><span>Cherif</span></h1>
