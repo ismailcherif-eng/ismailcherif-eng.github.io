@@ -56,7 +56,7 @@
 
   --radius:3px;
   --maxw:1180px;
-  --header-h:68px;
+  --header-h:72px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 
@@ -114,7 +114,7 @@ section{position:relative;padding-block:var(--space-6)}
 .site-header.is-scrolled{border-bottom-color:var(--line);background:rgba(14,16,19,.94)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--text)}
-.brand-mark{width:34px;height:34px;border:1px solid var(--accent-line);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);letter-spacing:.04em}
+img.brand-mark{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--accent-line)}
 .brand-name{font-weight:600;letter-spacing:.14em;font-size:var(--fs-sm)}
 .nav-list{display:flex;align-items:center;gap:clamp(.9rem,1.8vw,1.8rem)}
 .nav-list a{
@@ -272,7 +272,7 @@ section{position:relative;padding-block:var(--space-6)}
 .stack-card ul li::before{content:"›";color:var(--accent);font-family:var(--font-mono)}
 .workflow{margin-top:var(--space-5)}
 .workflow h3{font-size:var(--fs-lg);margin-bottom:var(--space-3)}
-.flow{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);margin:0;padding:0;list-style:none}
 @media (min-width:860px){.flow{grid-template-columns:repeat(5,1fr)}}
 .flow li{padding:var(--space-3);border-bottom:1px solid var(--line);background:var(--surface);position:relative}
 .flow li:last-child{border-bottom:0}
@@ -298,17 +298,24 @@ section{position:relative;padding-block:var(--space-6)}
 .btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
 
 /* ---------- Contact ---------- */
-.contact-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr}
+.contact-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr;align-items:start}
 @media (min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
 .contact-lead{font-size:var(--fs-lg);color:var(--text);line-height:1.45}
-.channels{border:1px solid var(--line);background:var(--surface)}
-.channel{display:grid;grid-template-columns:110px 1fr;gap:var(--space-2);align-items:center;padding:1.1rem var(--space-3);border-bottom:1px solid var(--line-soft);text-decoration:none;transition:background .2s var(--ease)}
+.channels{border:1px solid var(--line);background:var(--surface);margin-top:var(--space-3)}
+.channel{display:grid;grid-template-columns:110px 1fr;gap:var(--space-2);align-items:center;padding:1.1rem var(--space-3);border-bottom:1px solid var(--line-soft);text-decoration:none}
 .channel:last-child{border-bottom:0}
 a.channel:hover{background:var(--surface-2)}
 .channel .ch-label{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
 .channel .ch-value{color:var(--text);font-size:var(--fs-sm);overflow-wrap:anywhere}
-.channel .ch-value.is-placeholder{color:var(--warn);font-family:var(--font-mono);font-size:var(--fs-xs)}
 @media (max-width:480px){.channel{grid-template-columns:1fr;gap:.25rem}}
+.cform{display:grid;gap:1.2rem;padding:clamp(1.25rem,4vw,2.5rem);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cform-row{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cform label{display:grid;gap:.4rem;font-size:var(--fs-sm);color:var(--text)}
+.cform input,.cform textarea{width:100%;padding:.85rem 1rem;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.cform textarea{resize:vertical}
+.cform .btn{justify-content:center;border-radius:8px}
+#form-status{margin:0;text-align:center}
 
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--line);padding:var(--space-4) 0;font-size:var(--fs-sm);color:var(--text-3)}
@@ -320,23 +327,580 @@ a.channel:hover{background:var(--surface-2)}
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .reveal.is-visible{opacity:1;transform:none}
 
+/* ---------- Bouton de theme + mode clair ---------- */
+#theme-toggle{position:fixed;right:20px;bottom:20px;z-index:9999;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+body.light{
+  --bg:#ffffff;
+  --bg-2:#f5f6f8;
+  --surface:#ffffff;
+  --surface-2:#eef0f3;
+  --line:#d5d9df;
+  --line-soft:#e6e9ed;
+  --text:#000000;
+  --text-2:#222831;
+  --text-3:#555e6a;
+  --accent:#0369a1;
+  --accent-dim:rgba(3,105,161,.12);
+  --accent-line:rgba(3,105,161,.45);
+  --warn:#8a5a00;
+}
+body.light .site-header,body.light .site-header.is-scrolled{background:rgba(255,255,255,.94)}
+body.light .btn--primary{color:#fff}
+@media (max-width:900px){body.light .nav-list{background:#fff}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
   .js .reveal{opacity:1;transform:none}
 }
-@media print{.site-header,.hero-bg,.nav-toggle{display:none}body{background:#fff;color:#000}}
+@media print{.site-header,.hero-bg,.nav-toggle,#theme-toggle{display:none}body{background:#fff;color:#000}}
+
+/* ---------- Moins d'espace ---------- */
+:root{--space-4:2rem;--space-6:clamp(2.5rem,2rem + 3vw,4.5rem);--header-h:80px}
+.hero{min-height:auto;padding-top:calc(var(--header-h) + 2rem);padding-bottom:3rem}
+.hero-inner{gap:1.5rem}
+
+.brand-photo{flex:none;width:64px;height:64px;border-radius:40%;overflow:hidden;border:2px solid var(--accent-line)}
+.brand-photo img{width:100%;height:100%;object-fit:cover;object-position:84% 13%;transform:none}
+/* ---------- Telephone ---------- */
+@media (max-width:600px){
+  :root{--header-h:68px}
+  .brand-photo{width:50px;height:50px}
+  .brand-name{font-size:.8rem;letter-spacing:.08em}
+  .hero{padding-top:calc(var(--header-h) + 1.25rem);padding-bottom:5rem}
+  .hero-tag{font-size:.65rem;letter-spacing:.1em}
+  .hero h1{font-size:clamp(2.8rem,17vw,4.2rem)}
+  .hero-role{margin-top:1rem}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{justify-content:center}
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .spec-sheet li{flex-direction:column;gap:.2rem}
+  .spec-sheet li span:last-child{text-align:left}
+  .cert dl{grid-template-columns:1fr}
+  .cform-row{grid-template-columns:1fr}
+  .site-footer{padding-bottom:5rem}
+  .nav-toggle{margin-left:auto}
+  #theme-toggle{right:12px;bottom:12px;padding:8px 12px;font-size:.8rem}
+}
+
+/* ---------- Visionneuse 3D ---------- */
+.viewer{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.viewer-stage{height:clamp(320px,60vh,560px);touch-action:none;background:radial-gradient(circle at 50% 40%,var(--surface-2),var(--bg))}
+.viewer-stage canvas{display:block;width:100%!important;height:100%!important}
+.viewer-overlay{position:absolute;inset:0 0 64px 0;display:grid;place-items:center;text-align:center;padding:1rem}
+.viewer-overlay .ov{display:none}
+.viewer-overlay[data-state="idle"] .ov-idle,.viewer-overlay[data-state="loading"] .ov-loading,.viewer-overlay[data-state="empty"] .ov-empty,.viewer-overlay[data-state="error"] .ov-error{display:block}
+.viewer-overlay[data-state="ready"]{display:none}
+.v-progress{width:200px;height:4px;margin:0 auto;background:var(--line)}
+.v-progress i{display:block;width:0;height:100%;background:var(--accent)}
+.viewer-toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem;min-height:64px;padding:.4rem;border-top:1px solid var(--line)}
+.tb{display:grid;justify-items:center;gap:2px;min-width:52px;padding:.35rem .4rem;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--text);cursor:pointer;font-size:.68rem}
+.tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.tb:hover:not(:disabled),.tb[aria-pressed="true"]{border-color:var(--accent-line);background:var(--accent-dim)}
+.tb:disabled{opacity:.4;cursor:default}
+.tb-sep{width:1px;height:24px;background:var(--line)}
+.viewer:fullscreen .viewer-stage,.viewer.plein .viewer-stage{flex:1;height:auto;min-height:0}
+.viewer.plein{position:fixed;inset:0;z-index:10000;border-radius:0;opacity:1;transform:none}
+body.viewer-plein{overflow:hidden}
+body.viewer-plein .site-header,body.viewer-plein #theme-toggle{display:none}
+.js .viewer.reveal.plein{transform:none;transition:none}
+.v-hint{margin-top:.75rem;font-size:var(--fs-xs);color:var(--text-3);text-align:center}
+.viewer,.model-list,.v-hint{max-width:900px;margin-inline:auto}
+.viewer-stage{height:clamp(260px,50vh,440px)}
+.model-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
+.model-list .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-dim)}
+.viewer.plein{max-width:none;margin:0}
+/* ---------- Défilement plus léger ---------- */
+html{scroll-behavior:auto}
+.site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.hero-art,.hero-bg .grid-bg{display:none}
+.js .reveal{opacity:1;transform:none;transition:none}
+.cform{box-shadow:none}
+
+/* =====================================================
+   AMELIORATIONS : photo, couleurs, experience, animations
+   ===================================================== */
+:root{
+  --bg:#0a1020;--bg-2:#0e1629;--surface:#131d35;--surface-2:#192542;
+  --line:#26355a;--line-soft:#1c2946;--text-3:#8d9ab5;
+  --accent:#4cc2ff;--accent-dim:rgba(76,194,255,.14);--accent-line:rgba(76,194,255,.45);
+  --gold:#e8b84b;--gold-dim:rgba(232,184,75,.14);
+  --header-h:96px;
+}
+body.light{
+  --bg:#ffffff;--bg-2:#f2f5fb;--surface:#ffffff;--surface-2:#e9eef8;
+  --line:#d3dbea;--line-soft:#e5eaf4;--text:#0b1736;--text-2:#27324d;--text-3:#56627c;
+  --accent:#1455c0;--accent-dim:rgba(20,85,192,.10);--accent-line:rgba(20,85,192,.45);
+  --gold:#8f6400;--gold-dim:rgba(184,134,11,.12);
+}
+/* --- Photo de l'en-tete : plus grande et zoom sur le visage --- */
+.brand-photo{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold)}
+.brand-photo img{transform:scale(1.5);transform-origin:55% 22%}
+
+/* --- Grande photo dans l'accueil (reglez le cadrage ici) --- */
+.hero-photo{
+  margin:0;width:min(100%,360px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:84% 13%}
+@media (min-width:900px){
+  .hero-inner{grid-template-columns:minmax(0,1fr) 360px;align-items:center}
+  .hero-photo{grid-column:2;grid-row:1}
+  .hero-inner>div.reveal{grid-column:1;grid-row:1}
+  .hero-meta{grid-column:1/-1}
+}
+@media (max-width:899px){.hero-photo{width:min(78vw,320px);justify-self:center}}
+
+/* --- Titres et boutons --- */
+.hero h1 span:last-child{
+  -webkit-text-stroke:0;color:transparent;
+  background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  animation:shine 7s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.btn--primary{background:linear-gradient(135deg,#1455c0,#1f7fd6);border-color:transparent;color:#fff}
+.btn--primary:hover{background:linear-gradient(135deg,#1a63d8,#2a91ea);border-color:transparent;box-shadow:0 10px 24px rgba(31,127,214,.35)}
+
+/* --- Bandeau experience --- */
+.xp{
+  display:grid;gap:1.5rem;align-items:center;margin-bottom:var(--space-4);padding:var(--space-3);
+  border:1px solid var(--gold);border-radius:16px;
+  background:linear-gradient(120deg,var(--gold-dim),transparent 60%),var(--surface);
+}
+@media (min-width:700px){.xp{grid-template-columns:auto 1fr;gap:2.5rem}}
+.xp-years{font-size:clamp(4rem,12vw,6rem);font-weight:700;line-height:1;color:var(--gold)}
+.xp-years small{display:block;font-size:var(--fs-sm);color:var(--text-2);font-weight:600}
+.xp h3{font-size:var(--fs-lg);margin-bottom:.4rem}
+.xp p{margin:0}
+
+/* --- Attestation CSWE --- */
+.cert-grid{grid-template-columns:1fr;max-width:640px}
+.cert{
+  position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:18px;
+  background:linear-gradient(140deg,var(--gold-dim),transparent 55%),var(--surface);
+  box-shadow:0 14px 34px rgba(20,85,192,.14);
+}
+.cert::after{
+  content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(232,184,75,.28),transparent);
+  animation:sweep 5s ease-in-out infinite;
+}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.cert-badge{width:84px;height:84px;border-radius:50%;border:3px double var(--gold);color:var(--gold);font-size:1rem;font-weight:700}
+.cert .abbr{color:var(--gold)}
+.cert h3{font-size:var(--fs-lg)}
+
+/* --- Cartes au survol --- */
+.exp-card,.stack-card,.cert,.xp,.project{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),opacity .7s var(--ease)}
+.stack-card:hover,.xp:hover,.cert:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.stack-card:hover{border-color:var(--accent)}
+
+/* --- Apparition au defilement --- */
+.fx{opacity:0;translate:0 34px}
+.fx{transition:opacity .7s var(--ease),translate .7s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)!important}
+.fx.fx-on{opacity:1;translate:0 0}
+
+@media (max-width:600px){
+  :root{--header-h:80px}
+  .brand-photo{width:62px;height:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1 span:last-child,.cert::after{animation:none}
+  .fx{opacity:1;translate:none}
+}
+@media print{.fx{opacity:1;translate:none}}
+
+/* =====================================================
+   VERSION 2 : sans marron, tableaux clairs, animations douces
+   ===================================================== */
+:root {
+  --gold: #2dd4bf;
+  --gold-dim: rgba(45,212,191,.12);
+}
+
+/* LIGHT MODE - BLUE ENGINEERING */
+body.light {
+  --gold: #0866F5;
+  --gold-dim: rgba(8,102,245,.14);
+  --warn: #0756D9;
+
+  --bg: #EAF4FF;
+  --surface: #FFFFFF;
+  --surface-alt: #D9EBFF;
+
+  --text: #073B82;
+  --text-muted: #24558A;
+
+  --border: #B9D8FF;
+}
+body.light .btn--primary {
+  background: #0878C9;
+  color: #FFFFFF;
+  border-color: #0878C9;
+}
+
+body.light a:hover {
+  color: #0878C9;
+}
+
+body.light .hero-tag i {
+  background: #0878C9;
+  box-shadow: 0 0 10px rgba(8,120,201,.35);
+}
+/* Typography adjustments */
+.hero-meta,
+.project-visual small {
+  letter-spacing: normal;
+}
+/* petite photo : moins de zoom, tete entiere */
+.brand-photo{width:84px;height:84px}
+.brand-photo img{transform:scale(1.15);transform-origin:60% 0}
+@media (max-width:600px){.brand-photo{width:64px;height:64px}}
+
+/* mouvements plus discrets */
+.hero h1 span:last-child{animation:none;background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.cert::after{display:none}
+.stack-card:hover,.xp:hover,.cert:hover{transform:none;box-shadow:0 10px 26px rgba(20,40,90,.14)}
+.fx{translate:0 12px}
+
+/* tableaux : cartes bien alignees */
+.spec-sheet{border:0;background:transparent}
+.spec-sheet h3{padding:0 0 .9rem;border:0;font-family:var(--font-sans);font-size:var(--fs-lg);letter-spacing:0;text-transform:none;color:var(--text);font-weight:600}
+
+.spec-sheet li,.spec-sheet li:last-child{display:grid;grid-template-columns:1fr;gap:.15rem;padding:.8rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.spec-sheet li span:first-child{font-size:var(--fs-xs);font-weight:600;color:var(--accent)}
+.spec-sheet li span:last-child{text-align:left;font-size:var(--fs-base);color:var(--text)}
+
+.hero-meta{border-top:0;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.hero-meta div{padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px}
+.hero-meta dt{font-family:var(--font-sans);font-weight:700;text-transform:none;color:var(--accent)}
+
+.cert dl{grid-template-columns:1fr;gap:0;border-top:0;padding:0}
+.cert dt{font-size:var(--fs-xs);font-weight:600;color:var(--accent);padding-top:.7rem;border-top:1px solid var(--line)}
+.cert dd{padding-bottom:.7rem}
+
+/* ---------- Lecteur PDF : formules CAM ---------- */
+.pdf-box{max-width:900px;margin-inline:auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.pdf-bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;padding:.6rem;border-bottom:1px solid var(--line)}
+.pdf-bar button:disabled{opacity:.4;cursor:default}
+.pdf-pages{height:70vh;overflow:auto;padding:1rem;text-align:center;background:var(--surface-2);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pdf-pages canvas{display:block;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media print{#formulas{display:none}}
+
+/* =====================================
+   PROFILE GRID - PREMIUM LAYOUT
+===================================== */
+
+.profile-grid {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 38px;
+    align-items: stretch;
+}
+
+/* =====================================
+   PROFILE SUMMARY - LEFT
+===================================== */
+
+.spec-sheet {
+    order: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #f5f7fa;
+    border: 1px solid #e1e6ed;
+    border-radius: 14px;
+}
+
+.spec-sheet h3 {
+    color: #173653;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 25px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #24568a;
+}
+
+/* Two-column information grid */
+
+.spec-sheet ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.spec-sheet li {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 105px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-left: 4px solid #24568a;
+    border-radius: 9px;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.spec-sheet li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(25, 55, 85, 0.09);
+}
+
+.spec-sheet li span:first-child {
+    color: #758397;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.spec-sheet li span:last-child {
+    color: #26384b;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* =====================================
+   PROFILE TEXT - RIGHT
+===================================== */
+
+.profile-text {
+    order: 2;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-text p {
+    color: #596575;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+    text-align: left;
+}
+
+.profile-text p:first-child {
+    color: #203b56;
+    font-size: 21px;
+    line-height: 1.75;
+    font-weight: 600;
+}
+
+.profile-text p:last-child {
+    margin-top: 8px;
+    padding: 18px 22px;
+    background: #f5f7fa;
+    border-left: 4px solid #24568a;
+    border-radius: 0 9px 9px 0;
+    color: #26384b;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+.reveal {
+    animation: profileReveal 0.7s ease both;
+}
+
+.spec-sheet.reveal {
+    animation-delay: 0.1s;
+}
+
+.profile-text.reveal {
+    animation-delay: 0.2s;
+}
+
+@keyframes profileReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+    .profile-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .spec-sheet {
+        padding: 20px;
+    }
+
+    .spec-sheet ul {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-text p:first-child {
+        font-size: 18px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .spec-sheet {
+        order: 1;
+        padding: 20px;
+    }
+
+    .spec-sheet ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .spec-sheet li {
+        min-height: 110px;
+        padding: 13px;
+    }
+
+    .spec-sheet li span:last-child {
+        font-size: 13px;
+    }
+
+    .profile-text {
+        order: 2;
+        padding: 5px 0;
+    }
+
+    .profile-text p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .profile-text p:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .spec-sheet ul {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-width: 360px;
+    height: 450px;
+    margin: 30px auto;
+    position: relative;
+    left: auto;
+    right: auto;
+    transform: none;
+    overflow: hidden;
+  }
+
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+}
+/* Responsive Hero Meta - Mobile */
+@media (max-width: 768px) {
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 0;
+  }
+
+  .hero-meta > div {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-meta dt {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .hero-meta dd {
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+}
+
+/* Très petits écrans */
+@media (max-width: 380px) {
+
+  .hero-meta {
+    grid-template-columns: 1fr;
+  }
+
+}
+
 </style>
 </head>
 
-<body>
+<body id="top">
+<button id="theme-toggle" type="button">☀️ Mode clair</button>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
   <div class="container nav">
     <a class="brand" href="#hero" aria-label="Ismail Cherif — home">
-      <span class="brand-mark" aria-hidden="true">IC</span>
+      <span class="brand-photo"><img src="assets/photo.jpg" alt="" width="64" height="64"></span>
       <span class="brand-name">ISMAIL CHERIF</span>
     </a>
 
@@ -390,6 +954,7 @@ a.channel:hover{background:var(--surface-2)}
   </div>
 
   <div class="container hero-inner">
+    <figure class="hero-photo"><img src="assets/photo.jpg" alt="Ismail Cherif" width="360" height="450"></figure>
     <div class="reveal">
       <p class="hero-tag"><i></i> Mechanical Design &amp; Manufacturing</p>
       <h1 id="hero-title"><span>Ismail</span><span>Cherif</span></h1>
@@ -405,10 +970,10 @@ a.channel:hover{background:var(--surface-2)}
     </div>
 
     <dl class="hero-meta reveal" aria-label="Key technologies">
-      <div><dt>Design</dt><dd>SOLIDWORKS · AutoCAD </dd></div>
-      <div><dt>CAM</dt><dd>Mastercam · SolidCAM · </dd></div>
+      <div><dt>Design</dt><dd>SOLIDWORKS · AutoCAD</dd></div>
+      <div><dt>CAM</dt><dd>Mastercam · SolidCAM · WorkNC</dd></div>
       <div><dt>Machining</dt><dd>CNC Milling · Turning · Wire EDM</dd></div>
-      <div><dt>Credentials</dt><dd>CSWE ·</dd></div>
+      <div><dt>Credentials</dt><dd>CSWE</dd></div>
     </dl>
   </div>
 </section>
@@ -421,12 +986,19 @@ a.channel:hover{background:var(--surface-2)}
       <h2 id="profile-title">Engineering built around manufacturability.</h2>
     </div>
 
+    <div class="xp reveal">
+      <div class="xp-years"><span data-count="5">5</span><small>years of experience</small></div>
+      <div>
+        <h3>Head of Design Office &amp; Machining</h3>
+        <p>SEKKINOX — mechanical design, mold and tooling, CAD/CAM and CNC production.</p>
+      </div>
+    </div>
+
     <div class="profile-grid">
       <div class="profile-text reveal">
         <p>Ismail Cherif is a mechanical design and manufacturing specialist working across product development, mold and tooling engineering, CAD/CAM and CNC production.</p>
         <p>His work covers the full chain from 3D design and technical analysis to toolpath strategy, machining and process improvement, with attention to precision, tolerance logic and the practical constraints of industrial manufacturing.</p>
         <p>The focus is simple: designs that are clear to produce, tooling that performs reliably, and engineering decisions that can be explained and verified.</p>
-        <!-- PLACEHOLDER: add a short personal statement, current role and location if desired. -->
       </div>
 
       <aside class="spec-sheet reveal" aria-label="Profile summary">
@@ -436,9 +1008,9 @@ a.channel:hover{background:var(--surface-2)}
           <li><span>Domains</span><span>Design · Tooling · CAD/CAM · CNC</span></li>
           <li><span>Primary CAD</span><span>SOLIDWORKS</span></li>
           <li><span>Primary CAM</span><span>Mastercam · SolidCAM · WorkNC</span></li>
-     <li><span>Current role</span><span>Head of Design Office &amp; Machining — SEKKINOX</span></li>
-         <li><span>Education</span><span>Higher Technician in Mechanical Engineering — Vocational Training Center Bach Hamba, Sfax</span></li>
-<li><span>Training</span><span>Design &amp; Engineering Development — ABBK center of excellence</span></li>
+          <li><span>Current role</span><span>Head of Design Office &amp; Machining — SEKKINOX</span></li>
+          <li><span>Education</span><span>Higher Technician in Mechanical Engineering — Vocational Training Center Bach Hamba, Sfax</span></li>
+          <li><span>Training</span><span>Design &amp; Engineering Development — ABBK center of excellence</span></li>
           <li><span>Experience</span><span>5 years</span></li>
         </ul>
       </aside>
@@ -534,9 +1106,10 @@ a.channel:hover{background:var(--surface-2)}
       <p>Each case follows the same seven-stage engineering structure, from overview to validated results.</p>
     </div>
     <div id="projects-list" class="project-list"></div>
-    </div>
+  </div>
 </section>
-  <!-- ============ 3D MODEL ============ -->
+
+<!-- ============ 3D MODEL ============ -->
 <section class="section--alt" id="model" aria-labelledby="model-title">
   <div class="container">
     <div class="section-head reveal">
@@ -545,10 +1118,19 @@ a.channel:hover{background:var(--surface-2)}
       <p>Rotate, zoom and pan the 3D model. The viewer runs entirely in your browser.</p>
     </div>
 
+    <!-- Un bouton par modele : data-model = fichier, le texte = nom affiche -->
+    <div class="model-list" id="model-list">
+      <button type="button" class="btn btn--small" data-model="assets/test.glb" aria-pressed="true">Robot arm</button>
+    </div>
+
     <div class="viewer reveal" id="viewer" data-model="assets/test.glb">
       <div class="viewer-stage"></div>
 
-      <div class="viewer-overlay" id="viewer-overlay" data-state="loading" role="status" aria-live="polite">
+      <div class="viewer-overlay" id="viewer-overlay" data-state="idle" role="status" aria-live="polite">
+        <div class="ov ov-idle">
+          <button class="btn btn--primary" type="button" id="viewer-start">Load 3D model</button>
+          <p class="ov-small">The 3D viewer starts only when you ask for it.</p>
+        </div>
         <div class="ov ov-loading">
           <p>Loading 3D model…</p>
           <div class="v-progress" aria-hidden="true"><i id="viewer-progress"></i></div>
@@ -584,7 +1166,7 @@ a.channel:hover{background:var(--surface-2)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span class="lbl">Full</span></button>
       </div>
     </div>
-    <p class="v-hint" id="viewer-hint">Drag to rotate · Scroll or pinch to zoom · Use Pan to move the model · Keys: arrows, + / −, R</p>
+    <p class="v-hint" id="viewer-hint">Drag to rotate · Scroll or pinch to zoom · Use Pan to move the model</p>
   </div>
 </section>
 
@@ -671,13 +1253,15 @@ a.channel:hover{background:var(--surface-2)}
   </div>
 </section>
 
+
+
 <!-- ============ CERTIFICATIONS ============ -->
 <section id="certifications" aria-labelledby="cert-title">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">05 — Certifications</p>
       <h2 id="cert-title">Professional credentials.</h2>
-      <p>SOLIDWORKS certifications listed with their official designations. Certificate images and verification links can be added below.</p>
+      <p>SOLIDWORKS certifications listed with their official designations.</p>
     </div>
 
     <div class="cert-grid">
@@ -692,15 +1276,14 @@ a.channel:hover{background:var(--surface-2)}
         <p>SOLIDWORKS certification at Expert level, issued by Dassault Systèmes SOLIDWORKS.</p>
         <dl>
           <dt>Issuer</dt><dd>Dassault Systèmes SOLIDWORKS</dd>
-         <dl> 
-  <dt>Date earned</dt><dd>August 30, 2026</dd>
-  <dt>Credential ID</dt><dd><code>C-XTZYHJNPG8</code></dd>
-</dl>
+          <dt>Date earned</dt><dd>August 30, 2026</dd>
+          <dt>Credential ID</dt><dd><code>C-XTZYHJNPG8</code></dd>
         </dl>
         <div class="cert-actions">
-         <a class="btn btn--small" href="https://3dexperience.virtualtester.com/#certvalidate" target="_blank" rel="noopener noreferrer">Verify credential</a>
+          <a class="btn btn--small" href="https://3dexperience.virtualtester.com/#certvalidate" target="_blank" rel="noopener noreferrer">Verify credential</a>
         </div>
       </article>
+    </div>
   </div>
 </section>
 
@@ -716,14 +1299,29 @@ a.channel:hover{background:var(--surface-2)}
       <div class="reveal">
         <p class="contact-lead">Available for professional enquiries in mechanical design, mold and tooling, CAD/CAM programming and CNC manufacturing.</p>
         <p>Please include a short description of the component or process, the materials involved and any relevant timelines. Avoid sending confidential drawings in a first message.</p>
-      </div>
-      <div class="channels reveal">
-<a class="channel" href="mailto:expert.mechanical@proton.me"><span class="ch-label">Email</span><span class="ch-value">expert.mechanical@proton.me</span></a>
-<a class="channel" href="https://www.linkedin.com/in/ismail-cherif-688327438/" target="_blank" rel="noopener noreferrer"><span class="ch-label">LinkedIn</span><span class="ch-value">linkedin.com/in/ismail-cherif-688327438</span></a>
-<a class="channel" href="https://github.com/ismailcherif-eng" target="_blank" rel="noopener noreferrer"><span class="ch-label">GitHub</span><span class="ch-value">github.com/ismailcherif-eng</span></a>
-<div class="channel"><span class="ch-label">Location</span><span class="ch-value">Sfax, Tunisia</span></div>
+        <div class="channels">
+          <a class="channel" href="mailto:expert.mechanical@proton.me"><span class="ch-label">Email</span><span class="ch-value">expert.mechanical@proton.me</span></a>
+          <a class="channel" href="https://www.linkedin.com/in/ismail-cherif-688327438/" target="_blank" rel="noopener noreferrer"><span class="ch-label">LinkedIn</span><span class="ch-value">linkedin.com/in/ismail-cherif-688327438</span></a>
+          <a class="channel" href="https://github.com/ismailcherif-eng" target="_blank" rel="noopener noreferrer"><span class="ch-label">GitHub</span><span class="ch-value">github.com/ismailcherif-eng</span></a>
+          <div class="channel"><span class="ch-label">Location</span><span class="ch-value">Sfax, Tunisia</span></div>
         </div>
       </div>
+
+    <form class="cform reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <!-- REMPLACEZ VOTRE_CLE par la cle recue de web3forms.com -->
+      <input type="hidden" name="access_key" value="1978e2ca-8b8f-4bde-bf13-8a4d09ff42ac">
+      <input type="hidden" name="subject" value="New message from portfolio">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+
+      <div class="cform-row">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+      </div>
+      <label>Message<textarea name="message" rows="6" required></textarea></label>
+
+      <button class="btn btn--primary" type="submit">Send message</button>
+      <p id="form-status" role="status"></p>
+    </form>
     </div>
   </div>
 </section>
@@ -737,7 +1335,309 @@ a.channel:hover{background:var(--surface-2)}
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
 <script src="assets/js/projects.js" defer></script>
-<script src="assets/js/main.js" defer></script> 
+<script src="assets/js/main.js" defer></script>
+<script type="module">
+  // Visionneuse 3D : le fichier charge est celui de data-model
+  const $ = (id) => document.getElementById(id);
+  let lance = false;
+
+  async function demarrer() {
+  if (lance) return;
+  lance = true;
+  $('viewer-overlay').dataset.state = 'loading';
+  let THREE, OrbitControls, GLTFLoader, RoomEnvironment;
+  try {
+    [THREE, { OrbitControls }, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([
+      import('three'),
+      import('three/addons/controls/OrbitControls.js'),
+      import('three/addons/loaders/GLTFLoader.js'),
+      import('three/addons/environments/RoomEnvironment.js'),
+    ]);
+  } catch (erreur) {
+    $('viewer-overlay').dataset.state = 'error';
+    $('viewer-retry').onclick = () => location.reload();
+    throw erreur;
+  }
+  const viewer = $('viewer');
+  const stage = viewer.querySelector('.viewer-stage');
+  const overlay = $('viewer-overlay');
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
+  } catch (erreur) {
+    overlay.dataset.state = 'error';
+    $('viewer-error-text').textContent = '3D is unavailable in this browser. Restart the browser and try again.';
+    $('viewer-retry').onclick = () => location.reload();
+    throw erreur;
+  }
+  renderer.setPixelRatio(1);
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  function redimensionner() {
+    const l = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(l, h, false);
+    camera.aspect = l / h;
+    camera.updateProjectionMatrix();
+    aDessiner = true;
+  }
+  new ResizeObserver(redimensionner).observe(stage);
+  // dessiner seulement quand la visionneuse est a l'ecran
+  let aDessiner = true;
+  controls.addEventListener('change', () => (aDessiner = true));
+  const dessiner = () => {
+    controls.update();
+    if (!aDessiner) return;
+    aDessiner = false;
+    renderer.render(scene, camera);
+  };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? dessiner : null)).observe(viewer);
+
+  let groupe = null;   // modele affiche
+  let demande = 0;     // numero du dernier chargement demande
+
+  // liberer la memoire de l'ancien modele
+  function liberer(objet) {
+    objet.traverse((o) => {
+      o.geometry?.dispose();
+      [].concat(o.material || []).forEach((m) => {
+        Object.values(m).forEach((v) => v?.isTexture && v.dispose());
+        m.dispose();
+      });
+    });
+  }
+
+  function charger() {
+    const numero = ++demande;
+    if (groupe) { scene.remove(groupe); liberer(groupe); groupe = null; }
+    viewer.querySelectorAll('.tb:not(#tb-fs)').forEach((b) => (b.disabled = true));
+    overlay.dataset.state = 'loading';
+    $('viewer-progress').style.width = '0';
+    $('viewer-percent').textContent = '';
+
+    new GLTFLoader().load(viewer.dataset.model, (gltf) => {
+      if (numero !== demande) return liberer(gltf.scene);
+      // cacher le plan / la grille, puis cadrer uniquement sur la piece
+      gltf.scene.traverse((o) => {
+        if (o.isLine || /grid|floor|ground/i.test(o.name)) o.visible = false;
+      });
+      gltf.scene.updateMatrixWorld(true);
+      const boite = new THREE.Box3();
+      gltf.scene.traverseVisible((o) => { if (o.isMesh) boite.expandByObject(o); });
+      const taille = boite.getSize(new THREE.Vector3()).length() || 1;
+      const centre = boite.getCenter(new THREE.Vector3());
+      gltf.scene.position.sub(centre);
+      groupe = new THREE.Group();
+      groupe.add(gltf.scene);
+      groupe.scale.setScalar(2 / taille);
+      scene.add(groupe);
+      camera.position.set(1.75, 1.2, 2.1);
+      controls.target.set(0, 0, 0);
+      controls.update();
+      controls.saveState();
+      overlay.dataset.state = 'ready';
+      aDessiner = true;
+      viewer.querySelectorAll('.tb').forEach((b) => (b.disabled = false));
+    }, (e) => {
+      if (numero !== demande || !e.total) return;
+      const pc = Math.round((e.loaded / e.total) * 100);
+      $('viewer-progress').style.width = pc + '%';
+      $('viewer-percent').textContent = pc + '%';
+    }, (erreur) => {
+      if (numero !== demande) return;
+      console.error(erreur);
+      overlay.dataset.state = String(erreur.message).includes('404') ? 'empty' : 'error';
+    });
+  }
+
+  // un seul modele en memoire a la fois
+  const choix = document.querySelectorAll('#model-list [data-model]');
+  choix.forEach((bouton) => {
+    bouton.onclick = () => {
+      choix.forEach((b) => b.setAttribute('aria-pressed', b === bouton));
+      viewer.dataset.model = bouton.dataset.model;
+      charger();
+    };
+  });
+
+  function zoomer(facteur) {
+    camera.position.sub(controls.target).multiplyScalar(facteur).add(controls.target);
+  }
+  function mode(pan) {
+    controls.mouseButtons.LEFT = pan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+    controls.touches.ONE = pan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+    $('tb-pan').setAttribute('aria-pressed', pan);
+    $('tb-rotate').setAttribute('aria-pressed', !pan);
+  }
+
+  $('tb-rotate').onclick = () => mode(false);
+  $('tb-pan').onclick = () => mode(true);
+  $('tb-zoom-in').onclick = () => zoomer(0.8);
+  $('tb-zoom-out').onclick = () => zoomer(1.25);
+  $('tb-auto').onclick = () => {
+    controls.autoRotate = !controls.autoRotate;
+    $('tb-auto').setAttribute('aria-pressed', controls.autoRotate);
+  };
+  $('tb-reset').onclick = () => controls.reset();
+  function secours(actif) {
+    viewer.classList.toggle('plein', actif);
+    document.body.classList.toggle('viewer-plein', actif);
+    $('tb-fs').setAttribute('aria-pressed', actif);
+  }
+  $('tb-fs').onclick = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (viewer.classList.contains('plein')) return secours(false);
+    if (viewer.requestFullscreen) viewer.requestFullscreen().catch(() => secours(true));
+    else secours(true);
+  };
+  document.addEventListener('fullscreenchange', () => $('tb-fs').setAttribute('aria-pressed', !!document.fullscreenElement));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') secours(false); });
+  $('viewer-retry').onclick = charger;
+
+  charger();
+  }
+
+  $('viewer-start').onclick = demarrer;
+  // choisir un design lance aussi la 3D
+  document.querySelectorAll('#model-list [data-model]').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      if (lance) return;
+      document.querySelectorAll('#model-list [data-model]').forEach((b) => b.setAttribute('aria-pressed', b === bouton));
+      $('viewer').dataset.model = bouton.dataset.model;
+      demarrer();
+    });
+  });
+</script>
+
+<script>
+  // Bouton mode clair / sombre
+  const bouton = document.getElementById('theme-toggle');
+
+  function appliquer(clair) {
+    document.body.classList.toggle('light', clair);
+    bouton.textContent = clair ? '🌙 Mode sombre' : '☀️ Mode clair';
+  }
+
+  appliquer(localStorage.getItem('theme') === 'light');
+
+  bouton.addEventListener('click', () => {
+    const clair = !document.body.classList.contains('light');
+    appliquer(clair);
+    localStorage.setItem('theme', clair ? 'light' : 'dark');
+  });
+
+  // Formulaire de contact
+  const form = document.getElementById('contact-form');
+  const statut = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements.access_key.value === 'VOTRE_CLE') {
+      statut.textContent = 'Access key missing: replace VOTRE_CLE in index.html.';
+      return;
+    }
+    statut.textContent = 'Sending…';
+    try {
+      const rep = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const data = await rep.json();
+      if (!data.success) throw new Error(data.message);
+      form.reset();
+      statut.textContent = 'Message sent. Thank you!';
+    } catch (erreur) {
+      statut.textContent = 'Sending failed: ' + erreur.message;
+    }
+  });
+</script>
+<script>
+  // Animations : apparition au defilement et compteur
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const obs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('fx-on');
+      const n = e.target.querySelector('[data-count]');
+      if (n) {
+        const fin = Number(n.dataset.count), t0 = performance.now();
+        const pas = (t) => {
+          const p = Math.min(Math.max((t - t0) / 1200, 0), 1);
+          n.textContent = Math.round(fin * p);
+          if (p < 1) requestAnimationFrame(pas);
+        };
+        requestAnimationFrame(pas);
+      }
+      obs.unobserve(e.target);
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.section-head,.xp,.profile-text,.spec-sheet,.exp-card,.stack-card,.cert,.flow li,.hero-photo,.hero-inner>div.reveal')
+      .forEach((el, i) => {
+        el.classList.add('fx');
+        el.style.transitionDelay = (i % 3) * 0.1 + 's';
+        obs.observe(el);
+      });
+  }
+</script>
+<script type="module">
+  // Lecteur PDF : les pages sont dessinees en images (canvas), sans bouton de telechargement
+  const $ = (id) => document.getElementById(id);
+  const BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const zone = $('pdf-pages');
+  let doc, page = 1, zoom = 1, tache;
+
+  async function afficher() {
+    tache?.cancel();
+    const p = await doc.getPage(page);
+    const largeur = (zone.clientWidth - 32) * zoom;
+    const vue = p.getViewport({ scale: largeur / p.getViewport({ scale: 1 }).width });
+    const ratio = window.devicePixelRatio || 1;   // texte net sur telephone
+    const c = document.createElement('canvas');
+    c.width = vue.width * ratio;
+    c.height = vue.height * ratio;
+    c.style.width = vue.width + 'px';
+    const ctx = c.getContext('2d');
+    tache = p.render({ canvasContext: ctx, viewport: vue, transform: [ratio, 0, 0, ratio, 0, 0] });
+    try { await tache.promise; } catch (e) { return; }
+
+    // filigrane
+    ctx.save();
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(-Math.PI / 6);
+    ctx.font = 'bold ' + c.width / 14 + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(20,85,192,.14)';
+    [-0.3, 0, 0.3].forEach((d) => ctx.fillText('© Ismail Cherif', 0, c.height * d));
+    ctx.restore();
+
+    zone.replaceChildren(c);
+    $('pdf-info').textContent = 'Page ' + page + ' / ' + doc.numPages;
+    $('pdf-prev').disabled = page <= 1;
+    $('pdf-next').disabled = page >= doc.numPages;
+    $('pdf-out').disabled = zoom <= 0.6;
+    $('pdf-in').disabled = zoom >= 2.4;
+  }
+
+  $('pdf-open').onclick = async () => {
+    $('pdf-info').textContent = 'Loading…';
+    try {
+      const pdfjs = await import(BASE + 'pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = BASE + 'pdf.worker.min.mjs';
+      doc = await pdfjs.getDocument($('pdf-box').dataset.pdf).promise;
+      await afficher();
+    } catch (erreur) {
+      console.error(erreur);
+      $('pdf-info').textContent = 'The document could not be loaded.';
+    }
+  };
+  $('pdf-prev').onclick = () => { page--; zone.scrollTop = 0; afficher(); };
+  $('pdf-next').onclick = () => { page++; zone.scrollTop = 0; afficher(); };
+  $('pdf-out').onclick = () => { zoom -= 0.2; afficher(); };
+  $('pdf-in').onclick = () => { zoom += 0.2; afficher(); };
+  zone.addEventListener('contextmenu', (e) => e.preventDefault());
+</script>
 </body>
 </html>
