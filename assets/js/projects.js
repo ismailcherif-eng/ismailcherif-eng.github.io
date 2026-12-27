@@ -9,13 +9,13 @@ window.PROJECTS = [
   {
     id: "injection-mold-fea-case-study",
     published: true,
-    title: "4-Cavity Precision Injection Mold — Structural & FEA Validation",
+    title: "8-Cavity Precision Injection Mold — Structural & FEA Validation",
     category: "Tooling & FEA",
     year: "2026",
     summary: "Engineering and FEA validation of a complex 4-cavity hot-runner injection mold built with STAVAX ESR and 40CMD8 steels, featuring multi-circuit cooling manifolds and hydraulic side-core actuation.",
     tools: ["SOLIDWORKS", "SOLIDWORKS Simulation", "Mastercam", "CAD/CAM"],
     highlights: [
-      "4-cavity architecture engineered with STAVAX ESR for high-wear/corrosion-resistant molding inserts and 40CMD8 (1.2311 / P20+Ni) pre-hardened steel for structural mold plates",
+      "8-cavity architecture engineered with STAVAX ESR for high-wear/corrosion-resistant molding inserts and 40CMD8 (1.2311 / P20+Ni) pre-hardened steel for structural mold plates",
       "Integrated hot-runner manifold distribution with multi-zone temperature control connectors and dedicated cooling/heating hose routing",
       "Multi-axis hydraulic cylinders and side-action core-pulling mechanisms for complex undercut geometry release",
       "Finite Element Analysis (FEA) validating mold-base deflection, clamping tonnage distribution, and insert stress under high injection pressures",
@@ -33,8 +33,8 @@ window.PROJECTS = [
     ],
 
     stages: {
-      overview: "4-cavity precision injection mold case study covering structural validation, thermal-routing architecture, and hydraulic side-core actuation.",
-      challenge: "Maintain mold-base rigidity, uniform clamping/injection pressure distribution, and corrosion/wear resistance across 4 cavities under multi-zone thermal cycling.",
+      overview: "8-cavity precision injection mold case study covering structural validation, thermal-routing architecture, and hydraulic side-core actuation.",
+      challenge: "Maintain mold-base rigidity, uniform clamping/injection pressure distribution, and corrosion/wear resistance across 8 cavities under multi-zone thermal cycling.",
       analysis: "Evaluated STAVAX ESR for cavity/core inserts and 40CMD8 for structural plates using FEA to verify stress, deflection, and hot-runner/cooling manifold loads.",
       design: "Integrated multi-circuit cooling and heating hoses, hot-runner manifold distribution, hydraulic side-core cylinders, and serviceable modular retention.",
       manufacturing: "Prepared CAD/CAM workflows (SOLIDWORKS, Mastercam) for precision machining, EDM, and modular insert replacement.",
