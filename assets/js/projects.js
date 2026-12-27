@@ -22,11 +22,11 @@ window.PROJECTS = [
 
     /* Replace the file names with your real ones (case-sensitive) and write alt/caption yourself. */
     media: [
-      { type: "image", src: "assets/image-1.png",
+      { type: "image", src: "assets/image-1.jpg",
         alt: "Describe image 1", caption: "mold" },
-      { type: "image", src: "assets/image-2.png",
+      { type: "image", src: "assets/image-2.jpg",
         alt: "Describe image 2", caption: "" },
-      { type: "image", src: "assets/image-3.png",
+      { type: "image", src: "assets/image-3.jpg",
         alt: "Describe image 3", caption: "" }
     ],
 
