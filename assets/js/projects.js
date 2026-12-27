@@ -7,17 +7,19 @@
    ========================================================================== */
 window.PROJECTS = [
   {
-    id: "stamping-die-fea-case-study",
+    id: "injection-mold-fea-case-study",
     published: true,
-    title: "Precision Stamping & Cutting Die — Structural & FEA Validation",
+    title: "4-Cavity Precision Injection Mold — Structural & FEA Validation",
     category: "Tooling & FEA",
-    year: "",
-    summary: "Case study covering structural support selection, stress/deflection validation, and wear-mitigation concepts for high-load industrial tooling.",
+    year: "2026",
+    summary: "Engineering and FEA validation of a complex 4-cavity hot-runner injection mold built with STAVAX ESR and 40CMD8 steels, featuring multi-circuit cooling manifolds and hydraulic side-core actuation.",
     tools: ["SOLIDWORKS", "SOLIDWORKS Simulation", "Mastercam", "CAD/CAM"],
     highlights: [
-      "Comparative material and support-stack evaluation under high press loads",
-      "Replaceable retention and serviceability concepts to reduce downtime",
-      "Documentation workflow sanitized for public portfolio review"
+      "4-cavity architecture engineered with STAVAX ESR for high-wear/corrosion-resistant molding inserts and 40CMD8 (1.2311 / P20+Ni) pre-hardened steel for structural mold plates",
+      "Integrated hot-runner manifold distribution with multi-zone temperature control connectors and dedicated cooling/heating hose routing",
+      "Multi-axis hydraulic cylinders and side-action core-pulling mechanisms for complex undercut geometry release",
+      "Finite Element Analysis (FEA) validating mold-base deflection, clamping tonnage distribution, and insert stress under high injection pressures",
+      "Modular, serviceable manifold and insert retention design sanitized for public portfolio review"
     ],
 
     /* Replace the file names with your real ones (case-sensitive) and write alt/caption yourself. */
@@ -31,13 +33,13 @@ window.PROJECTS = [
     ],
 
     stages: {
-      overview: "Case study covering structural support selection, stress and deflection validation, and wear-mitigation concepts for high-load industrial tooling (precision stamping and cutting die).",
-      challenge: "High-load tooling has to stay structurally stable under press loads while remaining serviceable. Support selection, wear and downtime were the main considerations.",
-      analysis: "Materials and support-stack configurations were compared under high press loads. Stress and deflection were evaluated with SOLIDWORKS Simulation to support the selection.",
-      design: "Replaceable retention features and serviceability concepts were developed to reduce downtime, together with concepts for mitigating wear.",
-      manufacturing: "",
-      verification: "",
-      results: ""
+      overview: "4-cavity precision injection mold case study covering structural validation, thermal-routing architecture, and hydraulic side-core actuation.",
+      challenge: "Maintain mold-base rigidity, uniform clamping/injection pressure distribution, and corrosion/wear resistance across 4 cavities under multi-zone thermal cycling.",
+      analysis: "Evaluated STAVAX ESR for cavity/core inserts and 40CMD8 for structural plates using FEA to verify stress, deflection, and hot-runner/cooling manifold loads.",
+      design: "Integrated multi-circuit cooling and heating hoses, hot-runner manifold distribution, hydraulic side-core cylinders, and serviceable modular retention.",
+      manufacturing: "Prepared CAD/CAM workflows (SOLIDWORKS, Mastercam) for precision machining, EDM, and modular insert replacement.",
+      verification: "Validated stress/deflection margins and serviceability constraints via SOLIDWORKS Simulation with sanitized portfolio documentation.",
+      results: "Completed structural and FEA baseline for public review with replaceable inserts and reduced maintenance downtime."
     }
   }
 ];
