@@ -58,10 +58,9 @@ window.PROJECTS = [
       "Validated in Étude de mouvement 1 (Motion Study) for articulation clearance, kinematic continuity, and constraint behavior"
     ],
       media: [
-      {
-        type: "image",src: "assets/robot-arm.jpeg",
+      { type: "image",src: "assets/robot-arm.jpeg",
         alt: "Articulated robot arm assembly and motion study",
-        caption: "3D render"
+        caption: ""
       }
     ],
     stages: {
