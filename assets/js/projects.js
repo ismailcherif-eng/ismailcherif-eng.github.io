@@ -41,8 +41,7 @@ window.PROJECTS = [
       verification: "Validated stress/deflection margins and serviceability constraints via SOLIDWORKS Simulation with sanitized portfolio documentation.",
       results: "Completed structural and FEA baseline for public review with replaceable inserts and reduced maintenance downtime."
     }
-  }
-];
+  },
 {
     id: "articulated-robot-arm-motion-assembly",
     published: true,
@@ -60,8 +59,7 @@ window.PROJECTS = [
       media: [
       { type: "image",src: "assets/robot-arm.jpeg",
         alt: "Articulated robot arm assembly and motion study",
-        caption: ""
-      }
+        caption: "" }
     ],
     stages: {
       overview: "Independent CAD assembly and motion-study case for an articulated robotic manipulator with a dual-jaw gripper mounted on a bench/platform base.",
