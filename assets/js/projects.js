@@ -23,11 +23,11 @@ window.PROJECTS = [
     /* Replace the file names with your real ones (case-sensitive) and write alt/caption yourself. */
     media: [
       { type: "image", src: "assets/images/projects/stamping-die/image-1.png",
-        alt: "Describe image 1", caption: "Figure 1 — Title" },
+        alt: "Describe image 1", caption: "mold" },
       { type: "image", src: "assets/images/projects/stamping-die/image-2.png",
-        alt: "Describe image 2", caption: "Figure 2 — Title" },
+        alt: "Describe image 2", caption: "" },
       { type: "image", src: "assets/images/projects/stamping-die/image-3.png",
-        alt: "Describe image 3", caption: "Figure 3 — Title" }
+        alt: "Describe image 3", caption: "" }
     ],
 
     stages: {
