@@ -43,3 +43,35 @@ window.PROJECTS = [
     }
   }
 ];
+{
+    id: "articulated-robot-arm-motion-assembly",
+    published: true,
+    title: "Articulated Robot Arm — Kinematic Assembly & Motion Study",
+    category: "Robotics & Kinematics",
+    year: "2026-4-27",
+    summary: "Self-initiated SOLIDWORKS assembly and motion study of an articulated robotic arm mounted on a structural platform, featuring multi-link actuation, rotary drive components, and a dual-jaw mechanical gripper.",
+    tools: ["SOLIDWORKS", "SOLIDWORKS Motion", "Assembly & Mates", "CAD/CAM"],
+    highlights: [
+      "Multi-link articulated arm mounted on a rigid base plate and support table with sub-assembly mate hierarchy (Base, Frame, Actuators, X1/X2 linkages)",
+      "Rotary drive and linkage architecture incorporating disk-driver and motor-rod elements for joint actuation",
+      "Dual-jaw mechanical gripper end-effector configured for pick-and-place / object-handling kinematics",
+      "Validated in Étude de mouvement 1 (Motion Study) for articulation clearance, kinematic continuity, and constraint behavior"
+    ],
+      media: [
+      {
+        type: "image",src: "assets/robot-arm.jpeg",
+        alt: "Articulated robot arm assembly and motion study",
+        caption: "3D render"
+      }
+    ],
+    stages: {
+      overview: "Independent CAD assembly and motion-study case for an articulated robotic manipulator with a dual-jaw gripper mounted on a bench/platform base.",
+      challenge: "Coordinate multi-stage actuator linkages, rotary drive elements, and gripper articulation without collisions while maintaining clear mate definitions.",
+      analysis: "Reviewed assembly constraints (Mates), sub-assembly hierarchy (Actuator1, Actuator2, Frame1, disk_driver1, motor_rod), and under-constrained degrees of freedom during motion evaluation.",
+      design: "Structured a modular kinematic chain transitioning from a stabilized platform mount through articulated links to a linked dual-jaw end effector.",
+      manufacturing: "Prepared parametric part/sub-assembly geometry in SOLIDWORKS (MMGS) suitable for prototype fabrication and iterative linkage refinement.",
+      verification: "Executed kinematic motion checks via Étude de mouvement 1 and inspected joint angles and mate interactions prior to portfolio publication.",
+      results: "Established a working, self-authored robotic arm baseline with documented kinematic sub-assemblies and sanitized public presentation."
+    }
+  }
+];
